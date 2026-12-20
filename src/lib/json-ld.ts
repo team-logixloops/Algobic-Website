@@ -1,3 +1,4 @@
+import { COURSE_DAYS } from "@/lib/courses";
 import { SITE } from "@/lib/site";
 
 /**
@@ -179,13 +180,10 @@ export function faqNode(
 }
 
 /**
- * Everything for sale, with both prices.
+ * Everything for sale, with its price.
  *
- * Each offer carries the price paid and the full price as a `ListPrice`
- * specification, the shape Google documents for a struck-through price, so an
- * engine quoting a plan can tell which number is which instead of picking one
- * of two figures that sit side by side on the page. The values come from the
- * same `PLANS` table the page renders, so markup and page cannot disagree.
+ * The values come from the same `PLANS` table the page renders, so markup and
+ * page cannot disagree. Each one says GST is included, because the page does.
  */
 export function offerCatalogNode({
   path,
@@ -200,9 +198,6 @@ export function offerCatalogNode({
     description: string;
     category: string;
     price: number;
-    listPrice: number;
-    /** `MON` for monthly, `ANN` for yearly. Absent for a one-off payment. */
-    unitCode?: "MON" | "ANN";
   }[];
 }): Node {
   return {
@@ -219,22 +214,12 @@ export function offerCatalogNode({
       category: offer.category,
       price: offer.price,
       priceCurrency: "INR",
-      priceSpecification: [
-        {
-          "@type": "UnitPriceSpecification",
-          price: offer.price,
-          priceCurrency: "INR",
-          ...(offer.unitCode
-            ? { referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: offer.unitCode } }
-            : {}),
-        },
-        {
-          "@type": "UnitPriceSpecification",
-          priceType: "https://schema.org/ListPrice",
-          price: offer.listPrice,
-          priceCurrency: "INR",
-        },
-      ],
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        price: offer.price,
+        priceCurrency: "INR",
+        valueAddedTaxIncluded: true,
+      },
       seller: { "@id": ORG },
       itemOffered: {
         "@type": "Service",
@@ -242,6 +227,44 @@ export function offerCatalogNode({
         description: offer.description,
         provider: { "@id": ORG },
         areaServed: { "@type": "Country", name: "India" },
+      },
+    })),
+  };
+}
+
+/**
+ * The courses as `Course` entities.
+ *
+ * No offers on them. A course costs different amounts for different people and
+ * `/pricing` owns that table, so this names the page rather than quoting one
+ * number out of six.
+ */
+export function courseListNode({
+  path,
+  name,
+  courses,
+}: {
+  path: string;
+  name: string;
+  courses: readonly { id: string; name: string; description: string }[];
+}): Node {
+  return {
+    "@context": "https://schema.org",
+    "@type": "ItemList",
+    "@id": `${SITE.url}${path}#courses`,
+    name,
+    numberOfItems: courses.length,
+    itemListElement: courses.map((course, i) => ({
+      "@type": "ListItem",
+      position: i + 1,
+      item: {
+        "@type": "Course",
+        "@id": `${SITE.url}${path}#${course.id}`,
+        name: course.name,
+        description: course.description,
+        timeRequired: `P${COURSE_DAYS}D`,
+        inLanguage: SITE.lang,
+        provider: { "@id": ORG },
       },
     })),
   };

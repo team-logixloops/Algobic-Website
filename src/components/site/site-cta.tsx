@@ -1,4 +1,5 @@
 import * as React from "react";
+import { ActionLink } from "@/components/site/action-link";
 import { AssemblingMark } from "@/components/ui/assembling-mark";
 import { InstagramTrapdoor } from "@/components/ui/instagram-trapdoor";
 import { Rise } from "@/components/ui/scroll-fx";
@@ -31,14 +32,15 @@ import { Seam } from "@/components/ui/seam";
  * claim about next year cannot be checked by anyone.
  *
  * What survives that rule is anything true right now and anything permanent by
- * construction. "Nothing on this site is for sale today" is checkable. "Whatever
+ * construction. "Nothing is charged on this website" is checkable. "Whatever
  * you build is yours" is a term we are bound by. "We will never charge" is
  * neither, so it is not written.
  *
  * ### One ask, or none
  *
- * `brand.md` allows one decision per screen and the site's single destination is
- * Instagram, so that is the one control. `action={false}` drops it for pages
+ * `brand.md` allows one decision per screen. On a page about a course that is the
+ * form, passed in as `href`. Everywhere else it is Instagram, so that is the
+ * default control. `action={false}` drops it for pages
  * that already carry the same control higher up, where the alternative is the
  * identical trapdoor twice on one page. Those pages still get the mark and the
  * line, because the close is the point, not the button.
@@ -57,10 +59,15 @@ export function SiteCta({
    * carries it above this point.
    */
   action = true,
+  /** Sends the reader somewhere on this site instead of to Instagram. */
+  href,
+  hrefLabel,
 }: {
   line: React.ReactNode;
   body: React.ReactNode;
   action?: boolean;
+  href?: string;
+  hrefLabel?: string;
 }) {
   return (
     <section aria-labelledby="site-cta" className="bg-surface">
@@ -69,7 +76,7 @@ export function SiteCta({
 
         <div className="flex flex-col items-center text-center">
           {/* Smaller than the homepage's, which runs to 32rem. That one is the
-              end of a seven-panel argument and is allowed to be the whole
+              end of an eight-panel argument and is allowed to be the whole
               screen; this one closes a page whose job was answering a question,
               and at that size it would upstage the answer it follows. */}
           <AssemblingMark className="w-[clamp(9rem,26vw,18rem)] text-foreground" />
@@ -91,7 +98,13 @@ export function SiteCta({
               {body}
             </p>
 
-            {action ? (
+            {href ? (
+              <div className="mt-[clamp(1.25rem,3vw,2rem)]">
+                <ActionLink href={href} strong>
+                  {hrefLabel}
+                </ActionLink>
+              </div>
+            ) : action ? (
               <div className="mt-[clamp(1.25rem,3vw,2rem)] flex justify-center">
                 <InstagramTrapdoor />
               </div>

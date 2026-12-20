@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Business numbers and syllabus notes. This repository is public.
+/algobic-os/private/

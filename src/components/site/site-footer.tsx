@@ -25,7 +25,7 @@ import { BrandName } from "@/components/ui/brand-name";
  *
  * Ground is `--background` where `Resolution` runs `--surface`, so the floor is
  * visibly a different material from the last panel rather than a continuation of
- * it. The seam on top is the eighth in a sequence that has been counting its
+ * it. The seam on top is the last in a sequence that has been counting its
  * shatter down 3, 3, 2, 2, 1, 0 all the way here, and it arrives already spent.
  */
 export function SiteFooter() {
@@ -74,13 +74,16 @@ export function SiteFooter() {
  * One `nav` landmark rather than four. Each list names itself with
  * `aria-labelledby` against a plain paragraph, so the grouping survives for a
  * screen reader without adding four `h2`s to a document whose heading outline is
- * already spoken for by the seven panels above.
+ * already spoken for by the eight panels above.
  */
 function FooterNav() {
   return (
     <nav
       aria-label="Footer"
-      className="grid grid-cols-2 gap-x-[max(1rem,4vw)] gap-y-[clamp(2rem,4vw,2.75rem)] sm:grid-cols-4"
+      /* The bottom padding is for the footer in flow, where the colophon's
+         `mt-auto` has no free space to take and its rule would sit against the
+         last link. */
+      className="grid grid-cols-2 gap-x-[max(1rem,4vw)] gap-y-[clamp(2rem,4vw,2.75rem)] pb-[clamp(1.25rem,3vw,2rem)] sm:grid-cols-4"
     >
       {FOOTER_NAV.map((group) => {
         const id = `footer-${group.heading.toLowerCase().replace(/\s+/g, "-")}`;

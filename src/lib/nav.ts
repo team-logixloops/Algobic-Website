@@ -30,32 +30,41 @@ export type NavItem = {
   live?: true;
 };
 
-/** Primary navigation. Five, never six. */
+/**
+ * Primary navigation. Five, never six.
+ *
+ * In the order a buyer asks: what is it, what does it cost, is it any good, a
+ * question, talk to me. `/start` and `/tools` moved to the footer on 2026-12-21
+ * to make room; both are found through search and through the pages that link
+ * them, not through the header.
+ */
 export const PRIMARY_NAV: readonly NavItem[] = [
-  { href: "/builds", label: "Builds", live: true },
-  { href: "/start", label: "Start", live: true },
-  { href: "/tools", label: "Tools", live: true },
-  { href: "/answers", label: "Answers", live: true },
+  { href: "/courses", label: "Courses", live: true },
   { href: "/pricing", label: "Pricing", live: true },
+  { href: "/builds", label: "Builds", live: true },
+  { href: "/answers", label: "Answers", live: true },
+  { href: "/contact", label: "Contact", live: true },
 ] as const;
 
 /**
- * Footer, grouped. Order is deliberate: work first, legal last.
+ * Footer, grouped. Order is deliberate: what we sell, what is free, legal last.
  */
 export const FOOTER_NAV: readonly { heading: string; items: readonly NavItem[] }[] =
   [
     {
-      heading: "The work",
+      heading: "Learn",
       items: [
-        { href: "/builds", label: "Builds", live: true },
-        { href: "/work", label: "Case studies", live: true },
-        { href: "/data", label: "Data", live: true },
+        { href: "/courses", label: "Courses", live: true },
+        { href: "/pricing", label: "Pricing", live: true },
+        { href: "/contact", label: "Contact", live: true },
+        { href: "/ambassadors", label: "Ambassadors", live: true },
       ],
     },
     {
-      heading: "Start here",
+      heading: "Free",
       items: [
         { href: "/start", label: "What to build first", live: true },
+        { href: "/builds", label: "Builds", live: true },
         { href: "/tools", label: "Which tool", live: true },
         { href: "/answers", label: "Answers", live: true },
       ],
@@ -65,7 +74,8 @@ export const FOOTER_NAV: readonly { heading: string; items: readonly NavItem[] }
       items: [
         { href: "/about", label: "About", live: true },
         { href: "/manifesto", label: "Manifesto", live: true },
-        { href: "/pricing", label: "Pricing", live: true },
+        { href: "/work", label: "Case studies", live: true },
+        { href: "/data", label: "Data", live: true },
       ],
     },
     {

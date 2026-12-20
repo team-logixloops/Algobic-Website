@@ -58,9 +58,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 function getMastheadLines(title: string): Array<{ text: string; accentSuffix?: string }> {
-  if (title.includes(" — ")) {
-    const [name, ...rest] = title.split(" — ");
-    const subtitle = rest.join(" — ");
+  if (title.includes(": ")) {
+    const [name, ...rest] = title.split(": ");
+    const subtitle = rest.join(": ");
     return [
       { text: name },
       { text: subtitle, accentSuffix: "\\" },
@@ -85,7 +85,7 @@ export default async function BuildDetailPage({ params }: Props) {
     notFound();
   }
 
-  const shortName = build.title.split(" — ")[0];
+  const shortName = build.title.split(": ")[0];
 
   const structuredData = [
     webPageNode({

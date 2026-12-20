@@ -1,32 +1,69 @@
+import { COURSE_DAYS, pack, type PackId } from "@/lib/courses";
+
 /**
  * Every plan ALGOBIC sells, and every rupee in it.
  *
- * One table feeds three readers: the descent on `/pricing`, the flat ledger
- * under it, and the `OfferCatalog` an answer engine extracts. They used to be
- * three hand-built copies of the same numbers inside `/join`, which is how a
- * price changes in one place and not the other two. Edit a price here and
- * every surface moves with it.
+ * One table feeds four readers: the descent on `/pricing`, the flat ledger
+ * under it, the short price table on `/courses`, and the `OfferCatalog` an
+ * answer engine extracts. Edit a price here and every surface moves with it.
  *
- * `listPrice` is the full price and renders struck through. `price` is what the
- * buyer pays today. Savings and percentages are derived, never typed, so the
- * badge cannot disagree with the two numbers it sits between.
+ * Courses are priced by where the buyer is in life, not by subject: every track
+ * costs the same. The price goes up with the year, which is the only deadline
+ * on the page and it is a real one, so there is no countdown and no "seats
+ * left" anywhere. Differences between prices are derived, never typed.
  *
- * `chunk` is stored rather than computed. The per-session and per-teacher
- * figures came from the price sheet with its own rounding, and a buyer who
- * divides it out should land on the number printed, not one rupee off it.
+ * Every price includes GST, so the number on the page is the number paid.
+ *
+ * There is no struck-through price here and no field for one. Printing one is
+ * only allowed when it was really charged for the same thing, so the field
+ * comes back with a receipt or not at all.
  */
+
+/** What a course price covers, said beside every one of them. */
+export const COURSE_UNIT = `for ${COURSE_DAYS} days, GST included`;
+export const COURSE_LENGTH = `${COURSE_DAYS} days`;
 
 export type AudienceId = "college" | "school" | "institutions";
 
-export type Billing =
-  /** One payment for the whole plan. */
-  | { kind: "once" }
-  /** Billed every month. `price` is the monthly figure. */
-  | { kind: "monthly" }
-  /** One payment, or two monthly ones that cost a little more in total. */
-  | { kind: "split"; monthly: number; months: number }
-  /** A yearly licence. */
-  | { kind: "yearly" };
+export type StageId = "year-1-2" | "year-3-4" | "working";
+
+export type Stage = {
+  /** Stable forever: the URL fragment, and the `?stage=` value on `/contact`. */
+  id: StageId;
+  label: string;
+  /** One line that tells the reader this is them. */
+  line: string;
+  prices: Record<PackId, number>;
+  /** Said only where it is true for this stage, and always with the reason. */
+  recommended?: { pack: PackId; reason: string };
+  depth: 1 | 2 | 3;
+};
+
+export const STAGES: readonly Stage[] = [
+  {
+    id: "year-1-2",
+    label: "1st or 2nd year",
+    line: "The lowest price on this page. You also have the most time to use what you learn.",
+    prices: { skilled: 19999, seen: 34999 },
+    depth: 1,
+  },
+  {
+    id: "year-3-4",
+    label: "3rd or 4th year",
+    line: "Interviews are close, so the builds are picked to be talked about in one.",
+    prices: { skilled: 25999, seen: 41999 },
+    recommended: { pack: "seen", reason: "Our pick if you interview this year" },
+    depth: 2,
+  },
+  {
+    id: "working",
+    label: "Working professional",
+    line: "Planned around the hours your job leaves you.",
+    prices: { skilled: 31999, seen: 49999 },
+    recommended: { pack: "seen", reason: "Our pick if you want to change jobs" },
+    depth: 3,
+  },
+] as const;
 
 export type Plan = {
   /** Stable forever: it is the URL fragment and the schema `@id`. */
@@ -35,38 +72,25 @@ export type Plan = {
   audience: AudienceId;
   /** Level or track, shown under the name. */
   level?: string;
-  /** What you must already have shipped to enter. Absent means no gate. */
-  gate?: string;
-  /** One sentence on the gate, in the buyer's terms. */
-  gateDetail?: string;
-  listPrice: number;
   price: number;
-  billing: Billing;
+  /** What the price covers, in a few words. Always says GST is included. */
+  unit: string;
   /** The price broken into the unit the buyer thinks in. */
   chunk?: { amount: number; per: string };
-  /** Duration and format, short. */
-  length: string;
-  /** Live URLs shipped across the plan. */
-  urls?: number;
+  /** Duration and format, short. Absent on courses: they all run `COURSE_DAYS`. */
+  length?: string;
   /** The headline outcome. What exists at the end. */
   ships: string;
   includes: readonly string[];
-  /** Paid tools that come with the plan. */
-  perks?: readonly string[];
   /** The line that takes risk off the buyer. */
   assurance?: string;
   /** A rule or limit the buyer must know before paying. */
   note?: string;
-  /** How many share the room. */
-  seats?: string;
-  recommended?: true;
   /**
    * Ground the tier sits on, from 1 to 3, each darker than the last in both
-   * themes: the deep end is always the darkest ground on the page.
+   * themes: the last step is always the darkest ground on the page.
    */
   depth: 1 | 2 | 3;
-  /** Sits at the same depth as the plan before it rather than one deeper. */
-  sameDepth?: string;
 };
 
 export type Audience = {
@@ -81,15 +105,15 @@ export type Audience = {
 export const AUDIENCES: readonly Audience[] = [
   {
     id: "college",
-    label: "College",
-    forWhom: "College students, graduates and working professionals",
-    lede: "Four to eight weeks, never longer, and every cohort is capped at 15 builders. Strangers and Deep End each have a gate you clear by shipping, not by paying.",
+    label: "College and work",
+    forWhom: "College students and working professionals",
+    lede: "Every track costs the same, tech or non-tech. What changes the price is the year you are in on the day you join, and it only goes one way.",
   },
   {
     id: "school",
     label: "School",
-    forWhom: "Class 4 to 10",
-    lede: "Batches of six, eight live sessions a month, billed monthly with a two-month maximum term. Class 4 to 6, 7 to 8 and 9 to 10 never share a batch, whatever the skill level.",
+    forWhom: "Class 4 to 12",
+    lede: "Priced by class, tech or non-tech. It starts with a one to one session that a parent sits in on, and the path is written for your child after it.",
   },
   {
     id: "institutions",
@@ -99,174 +123,74 @@ export const AUDIENCES: readonly Audience[] = [
   },
 ] as const;
 
+/** The six course prices as flat plans, so a table can read them like any other. */
+const COURSE_PLANS: readonly Plan[] = STAGES.flatMap((stage) =>
+  (["skilled", "seen"] as const).map((id) => ({
+    id: `${stage.id}-${id}`,
+    name: pack(id).name,
+    audience: "college" as const,
+    level: stage.label,
+    price: stage.prices[id],
+    unit: COURSE_UNIT,
+    ships: pack(id).line,
+    includes: pack(id).includes,
+    depth: stage.depth,
+  }))
+);
+
 export const PLANS: readonly Plan[] = [
-  /* ------------------------------------------------------------- college */
-  {
-    id: "college-cold-start",
-    name: "Cold Start",
-    audience: "college",
-    level: "No gate",
-    listPrice: 14498,
-    price: 8498,
-    billing: { kind: "once" },
-    chunk: { amount: 2125, per: "a week" },
-    length: "4 weeks",
-    urls: 1,
-    ships: "A clone of something you scrolled past, live at a URL.",
-    includes: [
-      "A six-item dependency list, never a roadmap",
-      "Two written reviews inside 24 hours, one instruction each",
-      "Four demo days",
-    ],
-    perks: ["Claude Pro for one month, from day ten"],
-    seats: "Cohort capped at 15",
-    depth: 1,
-  },
-  {
-    id: "college-strangers",
-    name: "Strangers",
-    audience: "college",
-    gate: "One live URL",
-    gateDetail: "You enter Strangers with one thing already live that anyone can open.",
-    listPrice: 29498,
-    price: 18498,
-    billing: { kind: "split", monthly: 9498, months: 2 },
-    chunk: { amount: 2312, per: "a week" },
-    length: "8 weeks",
-    urls: 2,
-    ships:
-      "Two builds. The second has to reach five strangers or one paying user, proven with analytics.",
-    includes: [
-      "Claude Code in the desktop app, no terminal",
-      "Supabase",
-      "Six written reviews and four live one to ones",
-      "Your own domain, yours to keep",
-    ],
-    perks: ["Claude Pro for two months, from day ten"],
-    assurance: "₹2,998 deposit, returned when you prove the five strangers or the payer.",
-    seats: "Cohort capped at 15",
-    recommended: true,
-    depth: 2,
-  },
-  {
-    id: "college-deep-end",
-    name: "Deep End",
-    audience: "college",
-    gate: "Real traffic",
-    gateDetail: "You enter Deep End with something real people already use.",
-    listPrice: 49498,
-    price: 31498,
-    billing: { kind: "split", monthly: 16498, months: 2 },
-    chunk: { amount: 3937, per: "a week" },
-    length: "8 weeks",
-    urls: 3,
-    ships: "Three builds. The third has one genuinely hard part from the closed list.",
-    includes: [
-      "Claude Code in the terminal, on a real repo",
-      "Cursor Start",
-      "Eight written reviews and six live one to ones",
-      "Four defence drills against your own build",
-      "Profile and GitHub rebuild",
-      "A post mortem with the real monthly rupee cost",
-    ],
-    note: "No job guarantee, in writing.",
-    seats: "Cohort capped at 15",
-    depth: 3,
-  },
-  {
-    id: "college-deep-end-weekends",
-    name: "Deep End, Weekends",
-    audience: "college",
-    level: "Graduates and working professionals",
-    sameDepth: "Same depth, Saturdays and Sundays only",
-    listPrice: 59498,
-    price: 37498,
-    billing: { kind: "split", monthly: 19498, months: 2 },
-    chunk: { amount: 4687, per: "a weekend" },
-    length: "8 weeks",
-    urls: 2,
-    ships: "Two builds. The second is aimed at a paying user.",
-    includes: [
-      "A monetisation module that ends with the first invoice you actually send",
-      "Claude Code, Cursor Start, Canva Pro and a domain",
-    ],
-    note: "Never mixed with student cohorts.",
-    depth: 3,
-  },
+  ...COURSE_PLANS,
 
   /* -------------------------------------------------------------- school */
   {
-    id: "school-cold-start",
-    name: "Cold Start",
+    id: "class-4-5",
+    name: "Class 4 and 5",
     audience: "school",
-    level: "Basic",
-    listPrice: 2498,
-    price: 1998,
-    billing: { kind: "monthly" },
-    chunk: { amount: 250, per: "a session" },
-    length: "8 live sessions a month",
-    urls: 2,
-    ships: "An AI story maker, a talking quiz and a small game.",
-    includes: ["Logic and sequencing", "Design and voice", "Publishing", "Digital safety"],
-    note: "Coach's shared screen only. No personal AI account at any age in this tier.",
-    seats: "Batch of six",
+    level: "First builds",
+    price: 8499,
+    unit: COURSE_UNIT,
+    ships: "Small things that work. A story maker, a talking quiz, a game they can hand to a cousin.",
+    includes: [
+      "A one to one session first, with you in the room",
+      "A path written for your child",
+      "A build ladder at their pace",
+      "How to stay safe online",
+    ],
+    note: "AI stays on the coach's screen. Your child never needs an account.",
     depth: 1,
   },
   {
-    id: "school-strangers",
-    name: "Strangers",
+    id: "class-6-8",
+    name: "Class 6 to 8",
     audience: "school",
-    level: "Intermediate",
-    listPrice: 2998,
-    price: 2498,
-    billing: { kind: "monthly" },
-    chunk: { amount: 312, per: "a session" },
-    length: "8 live sessions a month",
-    urls: 3,
-    ships: "A real website, a class helper and a tool their friends use.",
-    includes: ["Data that survives a refresh", "First real users who are not family"],
-    note: "Still the coach's screen. Your child dictates, the coach types.",
-    seats: "Batch of six",
-    recommended: true,
+    level: "Real users",
+    price: 11999,
+    unit: COURSE_UNIT,
+    ships: "Something their friends actually use. A website, a class helper, a channel worth following.",
+    includes: [
+      "A one to one session first, with you in the room",
+      "A path written for your child",
+      "A build ladder that ends with real users",
+      "How to take feedback and fix one thing at a time",
+    ],
+    note: "AI stays on the coach's screen. Your child gives the instructions, the coach types.",
     depth: 2,
   },
   {
-    id: "school-deep-end",
-    name: "Deep End",
+    id: "class-9-12",
+    name: "Class 9 to 12",
     audience: "school",
-    level: "Advanced",
-    listPrice: 3498,
-    price: 2998,
-    billing: { kind: "monthly" },
-    chunk: { amount: 375, per: "a session" },
-    length: "8 live sessions a month",
-    urls: 3,
-    ships: "A real app with accounts, plus one awkward part.",
+    level: "Work with their name on it",
+    price: 14499,
+    unit: COURSE_UNIT,
+    ships: "One serious project, tech or non-tech, that they can open and explain to anybody.",
     includes: [
-      "Consent and data ethics",
-      "The cost line, written by your child",
-      "A domain they keep",
-      "A Verified Build Record",
+      "A one to one session first, with a parent in the room",
+      "A path written for your child",
+      "A build ladder with harder rungs",
+      "How to present the work and answer questions on it",
     ],
-    note: "Class 9 to 10 only: family account, written parent consent on file.",
-    seats: "Batch of six",
-    depth: 3,
-  },
-  {
-    id: "school-one-to-one",
-    name: "One to One",
-    audience: "school",
-    level: "Families already in a batch",
-    sameDepth: "Same depth, one coach to one child",
-    listPrice: 4998,
-    price: 4498,
-    billing: { kind: "monthly" },
-    chunk: { amount: 1124, per: "a session" },
-    length: "4 sessions a month",
-    urls: 2,
-    ships: "Four sessions a month with a dedicated coach.",
-    includes: ["A recording or a second adult on every session"],
-    note: "Maximum four active slots, open only to families already in a batch.",
+    note: "AI is used through a family account, only with a parent's written consent.",
     depth: 3,
   },
 
@@ -276,9 +200,8 @@ export const PLANS: readonly Plan[] = [
     name: "Build Coach Certification",
     audience: "institutions",
     level: "Mentor track",
-    listPrice: 39498,
     price: 24498,
-    billing: { kind: "once" },
+    unit: "one payment, GST included",
     length: "6 weeks, batch of 10",
     ships: "Ship three builds yourself, then get assessed on a recorded coaching session.",
     includes: [
@@ -293,9 +216,8 @@ export const PLANS: readonly Plan[] = [
     name: "Teacher Programme",
     audience: "institutions",
     level: "School educators",
-    listPrice: 148498,
     price: 98498,
-    billing: { kind: "once" },
+    unit: "one payment, GST included",
     chunk: { amount: 4925, per: "a teacher" },
     length: "3 days, up to 20 teachers",
     ships: "A Class 4 to 10 curriculum your teachers can run without us.",
@@ -312,9 +234,8 @@ export const PLANS: readonly Plan[] = [
     name: "Faculty Development",
     audience: "institutions",
     level: "Higher education FDP",
-    listPrice: 298498,
     price: 198498,
-    billing: { kind: "once" },
+    unit: "one payment, GST included",
     chunk: { amount: 7940, per: "a faculty member" },
     length: "5 days, up to 25 faculty",
     ships: "Faculty ship three builds each, or they do not complete.",
@@ -324,28 +245,51 @@ export const PLANS: readonly Plan[] = [
   },
 ] as const;
 
-/** The two ways in that cost less than a plan. */
+export type EntryOffer = {
+  id: string;
+  name: string;
+  forWhom: string;
+  price: number;
+  length: string;
+  ships: string;
+  assurance?: string;
+  /** Query string the band's link carries to `/contact`. */
+  ask: string;
+};
+
+/** The ways in that cost less than a course. */
 export const ENTRY_OFFERS = {
-  discoveryCall: {
-    id: "discovery-call",
-    name: "Discovery Call",
-    listPrice: 498,
-    price: 98,
-    length: "25 minutes, one to one",
-    ships: "A one to one intake before you choose a tier.",
+  trialWeek: {
+    id: "trial-week",
+    name: "Trial Week",
+    forWhom: "Any track, tech or non-tech",
+    price: 4999,
+    length: "One week",
+    ships: "One project, in any domain you pick.",
+    assurance:
+      "You keep what you make. Join after it and the full ₹4,999 comes off your course.",
+    ask: "plan=trial-week",
   },
   trialBuild: {
     id: "school-trial-build",
     name: "Trial Build",
-    listPrice: 998,
+    forWhom: "Class 4 to 12",
     price: 498,
     length: "One 60 minute session",
     ships: "A live build session with a coach.",
-    assurance: "Fully credited against any plan.",
+    assurance: "Comes off the price of any school course.",
+    ask: "plan=school&stage=school",
   },
-} as const;
-
-export type EntryOffer = (typeof ENTRY_OFFERS)[keyof typeof ENTRY_OFFERS];
+  discoveryCall: {
+    id: "discovery-call",
+    name: "Discovery Call",
+    forWhom: "Anyone, any plan",
+    price: 98,
+    length: "25 minutes, one to one",
+    ships: "A straight answer on which course fits you, including none of them.",
+    ask: "plan=discovery-call",
+  },
+} as const satisfies Record<string, EntryOffer>;
 
 /** Indian digit grouping: ₹1,48,498, not ₹148,498. */
 const INR = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
@@ -354,39 +298,21 @@ export function rupees(amount: number): string {
   return `₹${INR.format(amount)}`;
 }
 
-export function saving(item: { listPrice: number; price: number }) {
-  const amount = item.listPrice - item.price;
-  const percent = Math.round((amount / item.listPrice) * 100);
-  return { amount, percent };
+/** What the second pack adds to the bill at this stage. */
+export function seenExtra(stage: Stage): number {
+  return stage.prices.seen - stage.prices.skilled;
 }
 
-/** What paying once saves over the split, for plans that offer both. */
-export function splitSaving(plan: Plan): number {
-  return plan.billing.kind === "split"
-    ? plan.billing.monthly * plan.billing.months - plan.price
-    : 0;
-}
-
-export function billingLabel(billing: Billing): string {
-  switch (billing.kind) {
-    case "once":
-    case "split":
-      return "one payment";
-    case "monthly":
-      return "a month";
-    case "yearly":
-      return "a year";
-  }
+/** What waiting until this stage costs, against the stage before it. */
+export function waitingCost(stage: Stage, packId: PackId = "skilled"): number {
+  const before = STAGES[STAGES.indexOf(stage) - 1];
+  return before ? stage.prices[packId] - before.prices[packId] : 0;
 }
 
 export function plansFor(audience: AudienceId): readonly Plan[] {
   return PLANS.filter((plan) => plan.audience === audience);
 }
 
-/** The cheapest way into an audience's plans, for the switch. */
-export function fromPrice(audience: AudienceId): string {
-  const plans = plansFor(audience);
-  const cheapest = plans.reduce((low, plan) => (plan.price < low.price ? plan : low));
-  const unit = cheapest.billing.kind === "monthly" ? " a month" : "";
-  return `from ${rupees(cheapest.price)}${unit}`;
+export function cheapest(audience: AudienceId): Plan {
+  return plansFor(audience).reduce((low, plan) => (plan.price < low.price ? plan : low));
 }

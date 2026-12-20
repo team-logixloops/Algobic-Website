@@ -69,7 +69,7 @@ export function Hero() {
             style={{ "--d": "420ms" } as React.CSSProperties}
           >
             <BrandName /> is where people build the AI projects they see online. No
-            coding background required, and no course to buy. Every build is
+            coding background required, and nothing to buy first. Every build is
             documented end to end: the exact prompts, where it broke, what it
             cost, and a live URL you can open.
           </p>

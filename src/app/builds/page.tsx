@@ -205,8 +205,8 @@ export default function BuildsPage() {
                 A build is one thing somebody saw online and then made, written
                 down completely: the exact prompts, verbatim, the point where the
                 model got it wrong and the tell that gave it away, what it cost
-                in ₹, and a live URL anyone can open. No coding background. No
-                course to buy.
+                in ₹, and a live URL anyone can open. No coding background. Free
+                to read, all of it.
               </p>
 
               {/* Reads forward, not backward. It printed "00 of 15 slots

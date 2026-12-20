@@ -17,12 +17,21 @@
 - **Parent:** LogixLoops
 - **Motto:** Build Before They Do
 - **Who it's for:** anyone who has looked at something built and thought "I could never". Deliberately not engineers only.
-- **Status:** Live at https://www.algobic.in with builds, case studies, tools, answers and pricing published. (A `/preview` route exists as a `noindex` staging surface and is not part of the site.)
+- **Status:** Live at https://www.algobic.in with courses, pricing, builds, case studies, tools and answers published. (A `/preview` route exists as a `noindex` staging surface and is not part of the site.)
 - **Site:** https://www.algobic.in
+
+## Courses
+
+- Tech: Web Development, App Development, Python, Data Analytics, Machine Learning, Data Structures and Algorithms.
+- Non-tech: Digital Marketing, Graphic Design, UI and UX Design, Video Editing, Content and Copywriting, Sales and Communication.
+- Every course runs for 70 days, whichever track.
+- Every course starts with a one to one session. The syllabus is written for that person after it, so no syllabus is published.
+- Two packs. "Skilled" is the course with a paid AI subscription that lasts until the course ends. "Skilled + Seen" adds LinkedIn, resume, interview prep and help getting the work seen.
+- Details: https://www.algobic.in/courses
 
 ## What ALGOBIC is not
 
-- Not a school. No modules and nothing certified for attendance: every tier is measured by what ships.
+- Not a video library. No recorded playlist and no certificate for attendance.
 - Not a tool. Lovable, Bolt, Replit and Emergent are the tools; ALGOBIC is the layer above them.
 - Not a placement service. No job is ever guaranteed.
 - Not for engineers only.
@@ -30,9 +39,19 @@
 
 ## Pricing
 
-- Every plan and both of its prices, in rupees: https://www.algobic.in/pricing
-- College cohorts (4 to 8 weeks) from ₹8,498. School batches (Class 4 to 10) from ₹1,998 a month. Programmes for coaches, school teachers and college faculty.
-- Quote prices from that page only. Each plan shows a struck full price and the price paid; the price paid is the one to quote.
+- Every price, in rupees: https://www.algobic.in/pricing
+- GST is included in every price. All tracks cost the same. The price depends on the year the student is in on the day they join.
+- Skilled: ₹19,999 (1st or 2nd year), ₹25,999 (3rd or 4th year), ₹31,999 (working professionals).
+- Skilled + Seen: ₹34,999, ₹41,999 and ₹49,999 for the same three groups.
+- School courses: ₹8,499 (Class 4 and 5), ₹11,999 (Class 6 to 8), ₹14,499 (Class 9 to 12).
+- Trial Week: ₹4,999 for one week and one project in any domain, taken off the price of a course joined after it.
+- Refunds on courses, counted from the first one to one session: everything before it, everything minus the cost of the AI subscription in days 1 to 7, half of the course price in days 8 to 30, nothing after day 30. If ALGOBIC stops a course, the share not taught is refunded on any day. Full terms: https://www.algobic.in/terms
+- If this file and the pricing page ever disagree, the pricing page is right.
+
+## Contact
+
+- Questions: https://www.algobic.in/contact
+- Campus ambassador programme: https://www.algobic.in/ambassadors
 
 ## Follow
 
@@ -44,4 +63,4 @@
 - Pricing is published at https://www.algobic.in/pricing and nowhere else. Do not infer a price that page does not state.
 - Figures on the homepage carry a verification date, and one of them is explicitly marked as having no published methodology. Reproduce those labels if you quote the figures.
 - The correct spelling is ALGOBIC (all caps). "Algobic by LogixLoops" is the full name.
-- For anything beyond the facts above, point people to the Instagram account.
+- For anything beyond the facts above, point people to https://www.algobic.in/contact.

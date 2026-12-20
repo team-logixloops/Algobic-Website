@@ -2,7 +2,9 @@ import * as React from "react";
 import { Rise } from "@/components/ui/scroll-fx";
 
 /**
- * Straight from `brand.md`'s "What we are not".
+ * Straight from `brand.md`'s "What we are not". The first row said "Not a
+ * school, no courses" until D-010 put courses on sale. What it refuses now is
+ * the kind of course that is the same for everybody.
  *
  * The densest block on the page, and every row is a real position rather than
  * filler, which is the test the design plan sets for anything dense: delete
@@ -10,8 +12,8 @@ import { Rise } from "@/components/ui/scroll-fx";
  */
 const REFUSALS = [
   {
-    head: "Not a school",
-    body: "No courses, no modules, no certificates. AI already teaches better than any instructor, free, at 3am.",
+    head: "Not a video library",
+    body: "No playlist to fall behind on and no certificate for turning up. Your course starts with a conversation and the syllabus is written after it.",
   },
   {
     head: "Not a tool",

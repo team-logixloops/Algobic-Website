@@ -30,17 +30,15 @@ export const SITE = {
   /**
    * Meta description, kept under 160 characters.
    *
-   * Rewritten 2026-07-31 to match the page. The previous copy was the
-   * pre-D-007 employability framing ("the job market changed, education
-   * didn't"), which `decisions.md` D-007 superseded on 2026-07-30 and which the
-   * homepage no longer says. A snippet describing a different site than the one
-   * that loads is a bounce, not a click.
+   * Rewritten 2026-12-21 for D-010, which put courses on sale. It said "no
+   * course" until then. A snippet describing a different site than the one that
+   * loads is a bounce, not a click.
    */
   description:
-    "ALGOBIC is where people build the AI projects they see online. No coding background, no course. Every build documented end to end, with a live URL.",
+    "Tech and non-tech courses that start one to one, with a syllabus written for you and an AI subscription included. Plus every build we ship, for free.",
   /** Long form, for structured data and answer engines. */
   about:
-    "ALGOBIC is where people build the AI projects they see online. The tools solved capability; nobody solved activation. No degree, no coding background and no course to buy: you arrive with something you saw and you leave with a thing that exists. Every build is documented end to end, from the exact prompts through where it broke to what it cost and a live URL anyone can open. ALGOBIC is not a school, not a tool and not a placement service.",
+    "ALGOBIC is where people build the AI projects they see online. The tools solved capability; nobody solved activation. ALGOBIC teaches tech and non-tech skills by building: a course starts with a one to one session, the syllabus is written for that person after it, and a paid AI subscription is included. No degree and no coding background needed. Every build is documented end to end, from the exact prompts through where it broke to what it cost and a live URL anyone can open. ALGOBIC is not a video library, not a tool and not a placement service.",
   shortDescription:
     "Where people build the AI projects they see online. No coding background required. Every build documented end to end, with a live URL.",
   manifesto: [
@@ -54,9 +52,9 @@ export const SITE = {
   instagram: "https://www.instagram.com/algobic_/",
   instagramHandle: "algobic_",
   /**
-   * Opens a DM straight to the account rather than the profile grid. Every
-   * "Claim a seat" on `/pricing` uses it: the claim is a message, so the link
-   * should land in the message box, one tap from sending.
+   * Opens a DM straight to the account rather than the profile grid. The
+   * fallback beside both forms: if the form is not for you, or did not go
+   * through, the link lands in the message box, one tap from sending.
    */
   instagramDm: "https://ig.me/m/algobic_",
   locale: "en_IN",
@@ -76,10 +74,10 @@ export const SITE = {
    * worthless, and it is worth the reminder that this is the one date the whole
    * site's `lastmod` and `dateModified` derive from.
    *
-   * Bumped 2026-10-15: `/pricing` shipped, and the pages that said nothing
-   * was for sale were corrected.
+   * Bumped 2026-12-21: `/courses`, `/contact` and `/ambassadors` shipped, every
+   * price changed, and the privacy policy now covers two forms.
    */
-  updated: "2026-10-15",
+  updated: "2026-12-21",
   /**
    * The domain registered with the analytics provider.
    *

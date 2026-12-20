@@ -1,4 +1,5 @@
 import * as React from "react";
+import { ActionLink } from "@/components/site/action-link";
 import { Parallax } from "@/components/ui/scroll-fx";
 import { SplitHeadline } from "@/components/ui/split-headline";
 import { SITE } from "@/lib/site";
@@ -94,18 +95,29 @@ export function LandingHero() {
       {/* Pushed to the foot of the screen by the panel's own `justify-between`
           rather than following the headline. The gap between them is the
           composition: one enormous statement at the top, one quiet paragraph at
-          the bottom, and the field running through the space between. */}
-      <div className="pt-[clamp(1.25rem,3vw,2rem)]">
+          the bottom, and the field running through the space between.
+
+          The negative margin is one headline line. "that." is the short line,
+          so on a laptop too shallow for the whole stack the paragraph and its
+          button stand beside it instead of falling below the fold. On a tall
+          screen the panel has room to spare and the margin changes nothing. */}
+      <div className="pt-[clamp(1.25rem,3vw,2rem)] lg:-mt-[min(13vw,12rem)] lg:pt-0">
         <Parallax speed={0.5}>
           <p
             className="rise ml-auto max-w-[42ch] text-[clamp(0.95rem,1.35vw,1.125rem)] leading-relaxed text-foreground lg:text-right"
             style={{ "--d": "760ms" } as React.CSSProperties}
           >
-            <BrandName /> is where people build the AI projects they see online. No
-            coding background required, and no course to buy. Every build is
-            documented end to end: the exact prompts, where it broke, what it
-            cost, and a live URL you can open.
+            <BrandName /> teaches tech and non-tech skills by having you build with
+            them. Your course starts one to one. No background required.
           </p>
+          <div
+            className="rise mt-[clamp(1rem,2.5vw,1.5rem)] flex lg:justify-end"
+            style={{ "--d": "860ms" } as React.CSSProperties}
+          >
+            <ActionLink href="/courses" strong>
+              See the courses
+            </ActionLink>
+          </div>
         </Parallax>
       </div>
     </>

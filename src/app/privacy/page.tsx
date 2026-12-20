@@ -15,39 +15,29 @@ import { BrandName } from "@/components/ui/brand-name";
 import { SITE } from "@/lib/site";
 
 /**
- * `/privacy`: what this site collects, which today is nothing.
+ * `/privacy`: what this site collects, why, and how to make it go away.
  *
- * Not decoration and not boilerplate. `website.md` section 3 makes this page
- * load-bearing the moment `/join` collects a name and a phone number from a
- * student in India, and it requires six things stated plainly: what is
- * collected, why, who processes it by name, how long it is kept, how to ask for
- * deletion, and a real way to reach us.
+ * Rewritten on 2026-12-21 in the same change that shipped the two forms, which
+ * is what the old version of this page promised would happen. `website.md`
+ * section 3 asks for six things stated plainly: what is collected, why, who
+ * processes it by name, how long it is kept, how to ask for deletion, and a real
+ * way to reach us. The order of the clauses is that list.
  *
- * The unusual part is that every one of those answers is currently trivial,
- * because the site is a static build with no forms, no accounts, no analytics
- * and no cookies. Writing that down precisely is more useful than a generic
- * policy copied from a template, and it is checkable: anyone can open the
- * network tab and confirm it.
+ * The fields named below must match `src/lib/leads.ts` exactly. Adding a field
+ * to a form without adding it here turns an honest policy into a false one.
  *
- * ⚠️ **This is a draft, not legal advice, and it is not a substitute for
- * review before real data is taken from real students.** It is accurate about a
- * site that collects nothing. It changes in the same commit as the join form,
- * never after it.
- *
- * `noindex`: boilerplate with zero search intent. That is a preference rather
- * than a rule and indexing it would be equally defensible as visible proof it
- * exists. It is excluded from the sitemap to match, because a sitemap entry for
- * a page you have told engines to ignore is a contradictory signal, and it is
- * **not** disallowed in `robots.txt`, because a blocked crawl cannot read the
- * `noindex` and the URL can still surface with no description.
+ * ⚠️ **This is a draft, not legal advice.** India's DPDP Rules, 2025 were
+ * notified in November 2025 and the duties that apply to a form like ours start
+ * 18 months after that, in May 2027. It is written to meet them now, and it
+ * still needs a lawyer's eye.
  */
 
 const DESCRIPTION =
-  "No accounts, no forms, no cookies. One cookieless analytics script counts page views and cannot identify you. What is stored, what is not, and how to stop it.";
+  "What the contact and ambassador forms collect, why, who holds it, and how to get it deleted. No cookies, no advertising trackers, nothing sold.";
 
 export const metadata: Metadata = pageMetadata({
   path: "/privacy",
-  title: "Privacy: counted, not tracked",
+  title: "Privacy: what we keep and why",
   description: DESCRIPTION,
   /* Indexed as of 2026-08-09. `website.md` section 2 always recorded the
      `noindex` here as a preference rather than a rule, and reversible. This
@@ -59,21 +49,88 @@ export const metadata: Metadata = pageMetadata({
 const CLAUSES: readonly ClauseItem[] = [
   {
     heading: "What this site collects about you",
-    answer: "A page view. Nothing attached to you.",
+    answer: "Only what you type into a form and send.",
     body: (
       <>
         <p>
-          Every page here is prerendered and served as static files. There is no
-          account system, no form, no comment box, no search, no chat widget and
-          no newsletter. There is nothing to log in to and nothing to fill in.
+          There are two forms. The{" "}
+          <Link
+            href="/contact"
+            className="text-accent-ink underline decoration-line underline-offset-4 hover:decoration-accent-ink"
+          >
+            contact form
+          </Link>{" "}
+          asks for your name, your WhatsApp number, where you are in life, the
+          course and plan you are curious about, and, if you like, an email and a
+          message. A parent is also asked which class their child is in. We do
+          not ask for the child&apos;s name.
         </p>
         <p>
-          One thing is recorded: that a page was opened. It is counted by the
-          analytics script named below, which sets no cookie, stores no
-          identifier, and has no way to connect this visit to your last one or
-          to anything you do anywhere else.
+          The{" "}
+          <Link
+            href="/ambassadors"
+            className="text-accent-ink underline decoration-line underline-offset-4 hover:decoration-accent-ink"
+          >
+            ambassador form
+          </Link>{" "}
+          asks for your name, WhatsApp number, email, college, city, year, what
+          you would do in your first week, and, if you like, a link to your
+          profile.
+        </p>
+        <p>
+          If you send neither, all we ever record is that a page was opened, with
+          nothing attached to you.
         </p>
       </>
+    ),
+  },
+  {
+    heading: "Why we ask for it",
+    answer: "To reply to you. Nothing else.",
+    body: (
+      <p>
+        We use it to answer your question, talk about a course, or decide on your
+        application. We do not sell it, rent it, share it with advertisers or add
+        you to a broadcast list. Sending a form means you agree to be contacted
+        about that one thing by WhatsApp, phone or email, and you can take that
+        back at any time.
+      </p>
+    ),
+  },
+  {
+    heading: "Who holds it",
+    answer: "Google and Vercel carry it. Only we read it.",
+    body: (
+      <p>
+        What you send passes through Vercel, which hosts this website, and is
+        saved in a private Google Sheet. If we reply on WhatsApp, Meta carries
+        that message. All three can process data outside India. We do not give
+        any of them permission to use it for anything of their own.
+      </p>
+    ),
+  },
+  {
+    heading: "How long we keep it",
+    answer: "Up to 12 months, unless you join.",
+    body: (
+      <p>
+        A message or an application is deleted within 12 months of the day you
+        sent it. If you join a course or become an ambassador, we keep what we
+        need for that while it lasts, and for as long afterwards as tax and
+        accounting law requires.
+      </p>
+    ),
+  },
+  {
+    heading: "If you are under 18",
+    answer: "A parent or guardian has to write to us.",
+    body: (
+      <p>
+        Both forms are for people aged 18 or older. For a school course, a parent
+        fills in the contact form and gives consent in writing before anything
+        about the child is recorded. If we find out that somebody under 18 sent
+        us their own details, we delete them.
+      </p>
     ),
   },
   {
@@ -157,54 +214,46 @@ const CLAUSES: readonly ClauseItem[] = [
     heading: "If you message us on Instagram",
     answer: "Meta processes it, under Meta's policy, not this one.",
     body: (
-      <>
-        <p>
-          The only way to reach us today is the Instagram account linked from
-          this site. A message you send there is handled by Meta on their
-          infrastructure and under their terms, exactly as any other Instagram
-          message is. We read it. We do not export it, copy it into a database,
-          or add you to anything.
-        </p>
-        <p>
-          If you would rather we did not keep a message, say so in the thread and
-          it gets deleted from our side. Meta&apos;s own retention is theirs, not
-          ours, and we cannot speak for it.
-        </p>
-      </>
-    ),
-  },
-  {
-    heading: "What changes when the join form ships",
-    answer: "This page changes first, in the same commit.",
-    body: (
-      <>
-        <p>
-          The planned form asks for a name, what you want to build, a campus and
-          a phone number, and it will be hosted by a third-party form provider
-          rather than by us. When that ships, this page will name that provider,
-          state how long submissions are kept, and give a direct way to ask for
-          deletion, before the first submission is possible.
-        </p>
-        <p>
-          India&apos;s Digital Personal Data Protection Act, 2023 governs personal
-          data of people in India and applies to us from the moment any is
-          collected. The position on submissions from anyone under 18 will be
-          stated here before the field exists, rather than after somebody has
-          filled it in.
-        </p>
-      </>
-    ),
-  },
-  {
-    heading: "How to ask a question or ask for deletion",
-    answer: "Message the Instagram account. A person reads it.",
-    body: (
       <p>
-        There is no ticket queue and no support address, because a support
-        address nobody staffs is worse than an honest single channel. Until a
-        form exists there is nothing of yours to delete, and once one does, the
-        request goes to the same place and gets a reply.
+        A message you send on Instagram is handled by Meta on their
+        infrastructure and under their terms, exactly as any other Instagram
+        message is. If you would rather we did not keep it, say so in the thread
+        and it gets deleted from our side. Meta&apos;s own retention is theirs,
+        and we cannot speak for it.
       </p>
+    ),
+  },
+  {
+    heading: "How to see it, fix it or delete it",
+    answer: "Write to us. A person does it.",
+    body: (
+      <>
+        <p>
+          Use the{" "}
+          <Link
+            href="/contact"
+            className="text-accent-ink underline decoration-line underline-offset-4 hover:decoration-accent-ink"
+          >
+            contact form
+          </Link>{" "}
+          or message{" "}
+          <a
+            href={SITE.instagramDm}
+            target="_blank"
+            rel="noreferrer noopener"
+            className="text-accent-ink underline decoration-line underline-offset-4 hover:decoration-accent-ink"
+          >
+            @{SITE.instagramHandle} on Instagram
+          </a>{" "}
+          from the number or account you used, and say what you want: a copy, a
+          correction, or everything deleted. We confirm when it is done.
+        </p>
+        <p>
+          If we handle it badly, India&apos;s Digital Personal Data Protection Act,
+          2023 gives you the right to complain to the Data Protection Board of
+          India.
+        </p>
+      </>
     ),
   },
   {
@@ -225,7 +274,7 @@ export default function PrivacyPage() {
   const structuredData = [
     webPageNode({
       path: "/privacy",
-      name: `Privacy: we collect nothing | ${SITE.name}`,
+      name: `Privacy: what we keep and why | ${SITE.name}`,
       description: DESCRIPTION,
     }),
     breadcrumbNode("/privacy", [{ name: "Privacy", path: "/privacy" }]),
@@ -240,15 +289,15 @@ export default function PrivacyPage() {
       <main className="flex-1">
         <PageMasthead
           eyebrow="Privacy"
-          lines={[{ text: "Counted," }, { text: "not tracked", accentSuffix: "\\" }]}
-          label="Counted, not tracked"
+          lines={[{ text: "Asked for," }, { text: "not taken", accentSuffix: "\\" }]}
+          label="Asked for, not taken"
           answer={
             <>
-              No accounts, no forms, no cookies. One cookieless analytics script
-              counts page views and cannot identify you or follow you to another
-              site. Your light or dark theme choice is stored on your own device
-              and never sent anywhere. This page changes in the same commit as
-              the join form.
+              We hold only what you type into a form and choose to send. It is
+              used to reply to you, kept in a private Google Sheet, never sold,
+              and deleted within 12 months unless you join. No cookies, no
+              advertising trackers. One script counts page views and cannot
+              identify you.
             </>
           }
         />
@@ -259,7 +308,7 @@ export default function PrivacyPage() {
           shards={2}
           lede={
             <>
-              Eight answers in plain language. The mono line under each heading
+              Plain answers, in the order people ask them. The mono line under each heading
               is the answer; the paragraph is why. A policy nobody can read is a
               trust cost, not a trust signal.
             </>
@@ -274,18 +323,17 @@ export default function PrivacyPage() {
           <div className="max-w-[62ch] space-y-4 text-[clamp(0.9375rem,1.35vw,1.0625rem)] leading-relaxed text-muted">
             <p>
               This page is written by the people who built the site, not by a
-              lawyer, and it describes a site that currently collects nothing. It
-              is accurate about that. It is not legal advice, and it will be
-              reviewed before any real data is taken from anyone.
+              lawyer. It is an accurate description of what the site does. It is
+              not legal advice.
             </p>
             <p>
               <BrandName legal />, a {SITE.parent} company, India. Reachable through
               the{" "}
               <Link
-                href="/pricing#claim"
+                href="/contact"
                 className="group inline-flex items-baseline gap-1.5 text-accent-ink underline decoration-line underline-offset-4 hover:decoration-accent-ink"
               >
-                pricing page
+                contact page
                 <span aria-hidden="true" className="slash-glyph">
                   \
                 </span>
@@ -308,7 +356,7 @@ export default function PrivacyPage() {
             {
               href: "/pricing",
               label: "Pricing",
-              detail: "Every plan in rupees, and exactly what to put in the message that claims a seat.",
+              detail: "Every price in rupees, on one page.",
             },
             {
               href: "/about",
@@ -318,13 +366,12 @@ export default function PrivacyPage() {
           ]}
         />
         <SiteCta
-          line={<>Today there is nothing here to sign up for.</>}
+          action={false}
+          line={<>Your number is not a product.</>}
           body={
             <>
-              No account, no list, no pixel following you out, and this page
-              changes in the same commit as the day any of that does. Until
-              then the only way to hear about a build is to choose to, and that
-              choice is reversible in one tap.
+              You gave it to us so we could answer you. That is the only thing it
+              gets used for, and one message makes us forget it.
             </>
           }
         />

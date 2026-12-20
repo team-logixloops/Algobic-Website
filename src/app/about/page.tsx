@@ -25,10 +25,8 @@ import { BrandName } from "@/components/ui/brand-name";
  * Those figures are what make "why now" concrete, and concrete is the only
  * thing that separates this page from every other about page.
  *
- * Contact lives here rather than on a `/contact` page. A standalone page with
- * an address on it is thin content; folded in, it strengthens a page that has
- * to exist anyway, and `contactPoint` on the Organization block in `layout.tsx`
- * means an engine can read it either way.
+ * Contact used to be folded in here. It moved to `/contact` on 2026-12-21, when
+ * there was a form to put on it.
  *
  * `WhatThisIsNot` is reused verbatim from the landing page rather than
  * reworded. The five refusals are canonical text from `brand.md`, and a second
@@ -40,7 +38,7 @@ import { BrandName } from "@/components/ui/brand-name";
  */
 
 const DESCRIPTION =
-  "ALGOBIC is the front door to building: no school, no courses, no placement promise. What it is, why 2026 and not 2024, and the five things it refuses to be.";
+  "ALGOBIC is the front door to building: courses that start one to one, and no placement promise. What it is, why now, and the five things it refuses to be.";
 
 export const metadata: Metadata = pageMetadata({
   path: "/about",
@@ -81,9 +79,10 @@ export default function AboutPage() {
           answer={
             <>
               You saw an app on your feed, felt the itch, and did not build it.
-              Not because it was hard. Because nobody showed you the door.
-              <BrandName /> is that door: no degree, no coding background, no course
-              to buy. Every build published end to end with a live URL.
+              Not because it was hard. Because nobody showed you the door.{" "}
+              <BrandName /> is that door: no degree and no coding background needed.
+              Every build we ship is free to read. If you want somebody walking
+              it with you, that is a course.
             </>
           }
         />
@@ -105,9 +104,10 @@ export default function AboutPage() {
               end the thing is real and public with your name on it.
             </p>
             <p>
-              We do not teach. No syllabus, no module list, no certificate. AI
-              already teaches better than any instructor, free, at 3am. Selling
-              instruction in 2026 is selling ice in winter.
+              We teach one way: by making you use it. There is no syllabus to
+              download, because yours does not exist until we have talked, and no
+              certificate for turning up. AI will explain anything, free, at 3am.
+              What it will not do is notice that you stopped.
             </p>
           </div>
         </PageSection>
@@ -208,7 +208,7 @@ export default function AboutPage() {
               href: "/pricing",
               label: "Pricing",
               detail:
-                "Every plan in rupees, from a first call to an eight-week cohort.",
+                "Every price in rupees, from a first call to a full course.",
             },
           ]}
         />

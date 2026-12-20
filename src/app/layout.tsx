@@ -53,6 +53,9 @@ export const metadata: Metadata = {
     "skills gap",
     "employability for students",
     "practical tech education",
+    "one to one courses",
+    "web development course with AI",
+    "non-tech courses for students",
     "developer portfolio projects",
   ],
   authors: [{ name: SITE.parent }],
@@ -181,14 +184,13 @@ const structuredData = [
          rest arrive when the accounts do. */
       sameAs: [SITE.instagram],
       /* `website.md` section 8 folds contact into `/about` rather than giving
-         it a thin page of its own, and adds this so an engine can read it
-         either way. Instagram is the only channel that exists, so it is the
-         only one declared: a support email nobody staffs is a worse answer
-         than one honest handle. */
+         it a thin page of its own. D-010 gave it a form, so it has one now. A
+         support email nobody staffs is still a worse answer than a form that
+         somebody reads, so there is still no email here. */
       contactPoint: {
         "@type": "ContactPoint",
         contactType: "customer support",
-        url: SITE.instagram,
+        url: `${SITE.url}/contact`,
         areaServed: "IN",
         availableLanguage: ["en"],
       },

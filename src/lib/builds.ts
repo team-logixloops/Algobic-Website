@@ -57,7 +57,7 @@ export type Build = {
 export const BUILDS: readonly Build[] = [
   {
     slug: "sara-ai-voice-reservation-agent",
-    title: "SARA AI — Voice-Driven Hotel & Restaurant Reservation Agent",
+    title: "SARA AI: Voice-Driven Hotel & Restaurant Reservation Agent",
     oneLine:
       "An AI voice agent that handles hotel and restaurant bookings through natural, real-time conversation on a live speech pipeline with automated SMS confirmations via Twilio.",
     shipped: "2026-08-30",
@@ -74,7 +74,7 @@ export const BUILDS: readonly Build[] = [
       "Guests call in or speak through a web interface and book rooms or tables the way they'd talk to a front-desk agent: no forms, no hold music. The system tracks multi-turn conversations (so a guest can change their mind mid-booking, ask follow-up questions, or add special requests without restarting), checks availability in real time, and applies a configurable pricing/negotiation layer that can offer discounts within bounds the property sets, rather than a fixed rate-card. Once a booking is confirmed, the guest gets an SMS confirmation automatically. A separate admin dashboard gives staff visibility into bookings as they come in.",
 
     whyItMatters:
-      "Hotels—especially smaller or boutique properties—lose bookings to unanswered calls and slow response times, particularly outside business hours. A voice agent that can hold a real conversation (not an IVR menu tree) closes that gap: it's always available, it doesn't put guests through 'press 1 for reservations,' and it can flex on price within limits instead of forcing a take-it-or-leave-it rate.",
+      "Hotels, especially smaller or boutique properties, lose bookings to unanswered calls and slow response times, particularly outside business hours. A voice agent that can hold a real conversation (not an IVR menu tree) closes that gap: it's always available, it doesn't put guests through 'press 1 for reservations,' and it can flex on price within limits instead of forcing a take-it-or-leave-it rate.",
 
     highlights: [
       "Real-time streaming voice pipeline (STT → LLM → TTS) with session/context management across multi-turn dialogue",
@@ -197,7 +197,7 @@ export const BUILDS: readonly Build[] = [
   },
   {
     slug: "synapse-infra-control-agent",
-    title: "SYNAPSE — Natural-Language Infrastructure Control Agent",
+    title: "SYNAPSE: Natural-Language Infrastructure Control Agent",
     oneLine:
       "An autonomous infrastructure control agent that translates natural-language goals into verified multi-step execution plans across remote Linux, Docker, Kubernetes, AWS, and local systems.",
     shipped: "2026-08-30",
@@ -214,7 +214,7 @@ export const BUILDS: readonly Build[] = [
       "Instead of manually SSH-ing into a server, running the right Docker command, copying a container ID, and curling an endpoint, you describe the outcome: 'build the Flask image on the RHEL server, run it on port 5000, curl the health check, and SMS me the response.' SYNAPSE breaks that into a step plan, executes each step with the appropriate tool, verifies success (not just that a tool ran, but that it didn't report success: false), retries once on failure, and replans (capped at 2 replans per session) if a step still fails. Simple queries ('list running docker containers') skip planning and go straight to a single ReAct tool call. Compound commands trigger a Planner → Executor loop, with the live plan rendered in the UI as it executes.",
 
     whyItMatters:
-      "This is the gap between 'an LLM wrapper that answers questions' and 'an agent that does things and knows whether they worked.' The verify → retry → replan loop is the part most toy agent demos skip — it's what makes multi-step automation trustworthy enough to point at a real server instead of a sandbox. What it controls: remote Linux (SSH via paramiko), local Docker, local Kubernetes (kubectl), local PowerShell, AWS CLI, local ML training (scikit-learn), GitHub Actions, plus email/SMS/Telegram notifications.",
+      "This is the gap between 'an LLM wrapper that answers questions' and 'an agent that does things and knows whether they worked.' The verify → retry → replan loop is the part most toy agent demos skip. It's what makes multi-step automation trustworthy enough to point at a real server instead of a sandbox. What it controls: remote Linux (SSH via paramiko), local Docker, local Kubernetes (kubectl), local PowerShell, AWS CLI, local ML training (scikit-learn), GitHub Actions, plus email/SMS/Telegram notifications.",
 
     highlights: [
       "Planner/Executor architecture with automatic retry and bounded replanning (capped at 2 replans per session), not just a single LLM tool-call loop",
@@ -338,7 +338,7 @@ export const BUILDS: readonly Build[] = [
   },
   {
     slug: "edgesafety-ai-ppe-compliance-detection",
-    title: "EdgeSafety-AI — Real-Time PPE & Safety Compliance Detection",
+    title: "EdgeSafety-AI: Real-Time PPE & Safety Compliance Detection",
     oneLine:
       "An ensemble computer-vision compliance system running three specialized YOLOv8 models with custom IoU tracking, 10-frame EMA temporal smoothing, and multi-channel alerting across Telegram, Twilio, and Discord.",
     shipped: "2026-08-30",
@@ -352,10 +352,10 @@ export const BUILDS: readonly Build[] = [
     difficulty: "second",
 
     whatItDoes:
-      "Rather than relying on a single detection model, EdgeSafety-AI runs three specialized YOLOv8 models in an ensemble — one tuned for helmets, one for gloves, and one covering the broader class set (vests, masks, goggles, falls, ladders, cones) — and merges their outputs into one unified 14-class detection registry using a custom IoU tracker to resolve overlapping detections between models. A 10-frame EMA smoothing layer prevents the flickering false positives that plague naive frame-by-frame detection in live video. The web dashboard streams the live feed, lets you isolate detection to a specific PPE category, shows live violation counts, and pushes alerts to Telegram, Twilio SMS, or Discord when a violation is tracked (not just detected once — deduplicated so one missing helmet doesn't spam ten alerts).",
+      "Rather than relying on a single detection model, EdgeSafety-AI runs three specialized YOLOv8 models in an ensemble: one tuned for helmets, one for gloves, and one covering the broader class set (vests, masks, goggles, falls, ladders, cones), and merges their outputs into one unified 14-class detection registry using a custom IoU tracker to resolve overlapping detections between models. A 10-frame EMA smoothing layer prevents the flickering false positives that plague naive frame-by-frame detection in live video. The web dashboard streams the live feed, lets you isolate detection to a specific PPE category, shows live violation counts, and pushes alerts to Telegram, Twilio SMS, or Discord when a violation is tracked (not just detected once: deduplicated so one missing helmet doesn't spam ten alerts).",
 
     whyItMatters:
-      "Manual safety compliance monitoring on a construction site or in a lab doesn't scale — you need either constant human oversight or you accept blind spots. Automated PPE detection turns a camera feed already there into a compliance layer, catching violations as they happen instead of after an incident report. The ensemble-over-single-model design is the key engineering choice here: splitting detection classes across specialized models and reconciling them via IoU tracking yields significantly higher recall on fine-grained objects like gloves without degrading full-body detection accuracy.",
+      "Manual safety compliance monitoring on a construction site or in a lab doesn't scale: you need either constant human oversight or you accept blind spots. Automated PPE detection turns a camera feed already there into a compliance layer, catching violations as they happen instead of after an incident report. The ensemble-over-single-model design is the key engineering choice here: splitting detection classes across specialized models and reconciling them via IoU tracking yields significantly higher recall on fine-grained objects like gloves without degrading full-body detection accuracy.",
 
     highlights: [
       "3-model YOLOv8 ensemble reconciled into one 14-class global registry via custom IoU-based bounding-box tracker",
@@ -479,7 +479,7 @@ export const BUILDS: readonly Build[] = [
   },
   {
     slug: "pixel-info-cnn-lstm-image-captioning",
-    title: "Pixel_Info — Image Captioning with CNN-LSTM and Beam Search Decoding",
+    title: "Pixel_Info: Image Captioning with CNN-LSTM and Beam Search Decoding",
     oneLine:
       "An end-to-end deep learning captioning pipeline pairing a frozen ResNet50 visual encoder with a custom LSTM decoder, comparing greedy decoding against length-normalized beam search.",
     shipped: "2026-08-30",
@@ -493,10 +493,10 @@ export const BUILDS: readonly Build[] = [
     difficulty: "second",
 
     whatItDoes:
-      "Upload an image, get back a natural-language caption. Under the hood: a frozen ResNet50 (ImageNet-pretrained) extracts a 2048-dimensional feature vector, which is projected down to 512 dimensions and fused with learned word embeddings inside an LSTM decoder to generate captions token by token. Two distinct decoding strategies are implemented and empirically evaluated — greedy decoding and length-normalized beam search (k=3) — rather than just shipping one and assuming superiority.",
+      "Upload an image, get back a natural-language caption. Under the hood: a frozen ResNet50 (ImageNet-pretrained) extracts a 2048-dimensional feature vector, which is projected down to 512 dimensions and fused with learned word embeddings inside an LSTM decoder to generate captions token by token. Two distinct decoding strategies are implemented and empirically evaluated: greedy decoding and length-normalized beam search (k=3), rather than just shipping one and assuming superiority.",
 
     whyItMatters:
-      "This is a from-scratch implementation and evaluation of the classic CNN-encoder / RNN-decoder captioning architecture, conducted with genuine experimental rigor: strict image-level train/validation splitting (preventing data leakage across multi-caption datasets), systematic BLEU-1 through BLEU-4 benchmark scoring, and honest reporting of where beam search underperforms greedy decoding. Beam search produces 13% longer, more descriptive phrase structures at the trade-off of exact single-word overlap with reference sets — an insightful finding documented with real telemetry rather than cherry-picked metrics.",
+      "This is a from-scratch implementation and evaluation of the classic CNN-encoder / RNN-decoder captioning architecture, conducted with genuine experimental rigor: strict image-level train/validation splitting (preventing data leakage across multi-caption datasets), systematic BLEU-1 through BLEU-4 benchmark scoring, and honest reporting of where beam search underperforms greedy decoding. Beam search produces 13% longer, more descriptive phrase structures at the trade-off of exact single-word overlap with reference sets, an insightful finding documented with real telemetry rather than cherry-picked metrics.",
 
     highlights: [
       "Transfer learning pipeline via frozen ResNet50 vision backbone + custom linear projection into 512-dim LSTM hidden space",
@@ -620,9 +620,9 @@ export const BUILDS: readonly Build[] = [
   },
   {
     slug: "sentinel-institutional-bias-detection",
-    title: "SENTINEL — AI-Powered Institutional Bias Detection for Civic Complaints",
+    title: "SENTINEL: AI-Powered Institutional Bias Detection for Civic Complaints",
     oneLine:
-      "A forensic analytics platform that detects patterns of systemic neglect in civic complaints, scoring silence metrics (0–100) and pairing Qdrant semantic search with Gemini 2.5 Flash conversational chart generation.",
+      "A forensic analytics platform that detects patterns of systemic neglect in civic complaints, scoring silence metrics (0-100) and pairing Qdrant semantic search with Gemini 2.5 Flash conversational chart generation.",
     shipped: "2026-08-30",
     updated: "2026-08-30",
     minutes: 200,
@@ -634,13 +634,13 @@ export const BUILDS: readonly Build[] = [
     difficulty: "second",
 
     whatItDoes:
-      "Every complaint gets scored on a 0–100 'Silence Score' derived from days pending, ignored follow-ups, dismissed escalation attempts, and category-level historical neglect rates. Scores above 70 flag likely systematic silencing. On top of that, a conversational AI agent (Gemini 2.5 Flash, with semantic search over 10,000+ records via Qdrant and BAAI/bge-small-en-v1.5 embeddings) lets investigators ask natural-language questions ('which wards have the highest silence rates?') and get back both an evidence-grounded answer and an interactive Chart.js visualization, with session memory persisted directly in the vector store.",
+      "Every complaint gets scored on a 0-100 'Silence Score' derived from days pending, ignored follow-ups, dismissed escalation attempts, and category-level historical neglect rates. Scores above 70 flag likely systematic silencing. On top of that, a conversational AI agent (Gemini 2.5 Flash, with semantic search over 10,000+ records via Qdrant and BAAI/bge-small-en-v1.5 embeddings) lets investigators ask natural-language questions ('which wards have the highest silence rates?') and get back both an evidence-grounded answer and an interactive Chart.js visualization, with session memory persisted directly in the vector store.",
 
     whyItMatters:
-      "Institutional bias in complaint-handling is usually invisible precisely because it's diffuse — no single decision looks discriminatory, but aggregate patterns reveal severe demographic, geographic, and temporal disparities. A forensic tool that quantifies 'silence' as an objective, measurable score and lets non-technical oversight teams interrogate datasets conversationally rather than writing complex SQL transforms accountability workflows. Validated against synthetic ground truth (10,000+ records with injected bias distributions) before real-world deployment, ensuring the methodology is provably sound.",
+      "Institutional bias in complaint-handling is usually invisible precisely because it's diffuse: no single decision looks discriminatory, but aggregate patterns reveal severe demographic, geographic, and temporal disparities. A forensic tool that quantifies 'silence' as an objective, measurable score and lets non-technical oversight teams interrogate datasets conversationally rather than writing complex SQL transforms accountability workflows. Validated against synthetic ground truth (10,000+ records with injected bias distributions) before real-world deployment, ensuring the methodology is provably sound.",
 
     highlights: [
-      "Multi-dimensional bias scoring: demographic, ward-level geographic, category, and temporal decay combined into an interpretable 0–100 Silence Score",
+      "Multi-dimensional bias scoring: demographic, ward-level geographic, category, and temporal decay combined into an interpretable 0-100 Silence Score",
       "Semantic search across 10,000+ complaint records using Qdrant vector database + BAAI/bge-small-en-v1.5 embeddings",
       "Conversational forensic agent powered by Gemini 2.5 Flash that synthesizes answers and generates dynamic Chart.js configurations on the fly",
       "Persistent multi-turn chat memory stored directly within vector collections without needing an external session cache",
@@ -658,7 +658,7 @@ export const BUILDS: readonly Build[] = [
       {
         step: "01 / Scoring",
         tool: "Silence Engine",
-        role: "Calculates 0–100 Silence Score from days pending, missed escalations, and category neglect priors",
+        role: "Calculates 0-100 Silence Score from days pending, missed escalations, and category neglect priors",
       },
       {
         step: "02 / Embeddings",
@@ -687,7 +687,7 @@ export const BUILDS: readonly Build[] = [
         step: 1,
         title: "Mathematical Formulation of the Silence Score Metric",
         detail:
-          "Implement the core scoring algorithm weighting unresolved duration, escalation count, ignored messages, and category-level decay rates into a normalized 0–100 score.",
+          "Implement the core scoring algorithm weighting unresolved duration, escalation count, ignored messages, and category-level decay rates into a normalized 0-100 score.",
         prompt:
           "def calculate_silence_score(row: dict) -> float:\n    # Formula: w1*days_pending_norm + w2*escalations_norm + w3*ignored_replies_norm + w4*category_penalty\n    # Normalize to [0, 100]. Flag score >= 70.0 as 'HIGH_RISK_SYSTEMIC_SILENCE'",
       },
@@ -761,7 +761,7 @@ export const BUILDS: readonly Build[] = [
   },
   {
     slug: "the-truth-herald-fake-news-detector",
-    title: "The Truth Herald — AI Fake News Detector with a 1920s Broadsheet UI",
+    title: "The Truth Herald: AI Fake News Detector with a 1920s Broadsheet UI",
     oneLine:
       "A full-stack fake news classifier pairing a TF-IDF + Logistic Regression pipeline with a committed 1920s broadsheet UI and a zero-cloud mock-mode toggle for ₹0 portfolio longevity.",
     shipped: "2026-08-30",
@@ -902,7 +902,7 @@ export const BUILDS: readonly Build[] = [
   },
   {
     slug: "tiffinly-tiffin-order-tracker-pwa",
-    title: "Tiffinly — First Tiffin Order Tracker & Offline-First WhatsApp Ledger",
+    title: "Tiffinly: First Tiffin Order Tracker & Offline-First WhatsApp Ledger",
     oneLine:
       "An offline-first Progressive Web App that turns informal WhatsApp group chat exports into a structured, queryable meal delivery and payment ledger using local IndexedDB.",
     shipped: "2026-08-30",
@@ -916,7 +916,7 @@ export const BUILDS: readonly Build[] = [
     difficulty: "first-build",
 
     whatItDoes:
-      "Daily meal tracking (breakfast/lunch/dinner, marked ordered/skipped) feeds an interactive monthly calendar view, spending analytics, and payment status tracking. The standout capability is WhatsApp import: export an informal tiffin group chat log, paste it into the built-in parser, and Tiffinly extracts and auto-detects meal orders, cancellations, and prices from unstructured text — creating an instant verifiable ledger without requiring the tiffin vendor to change their operations. All data is persisted client-side in IndexedDB via Dexie.js, making the app 100% offline-functional and installable as a native PWA on iOS, Android, and desktop.",
+      "Daily meal tracking (breakfast/lunch/dinner, marked ordered/skipped) feeds an interactive monthly calendar view, spending analytics, and payment status tracking. The standout capability is WhatsApp import: export an informal tiffin group chat log, paste it into the built-in parser, and Tiffinly extracts and auto-detects meal orders, cancellations, and prices from unstructured text, creating an instant verifiable ledger without requiring the tiffin vendor to change their operations. All data is persisted client-side in IndexedDB via Dexie.js, making the app 100% offline-functional and installable as a native PWA on iOS, Android, and desktop.",
 
     whyItMatters:
       "Informal recurring service arrangements across India and South Asia (tiffin meals, laundry, daily milk delivery) operate almost entirely inside scattered WhatsApp group chats without any formal record-keeping layer. Customers either lose track of monthly totals or spend hours manually scrolling back to tally up payments. An offline-first PWA is the ideal architecture: zero backend maintenance, zero login barrier, zero recurring cloud costs, and flawless functionality even in basements and dorms with spotty connectivity.",
@@ -1043,7 +1043,7 @@ export const BUILDS: readonly Build[] = [
   },
   {
     slug: "alphamind-quantitative-stock-analysis",
-    title: "AlphaMind — Quantitative & Fundamental Stock Analysis Platform",
+    title: "AlphaMind: Quantitative & Fundamental Stock Analysis Platform",
     oneLine:
       "A full-stack equity research platform combining technical indicators with a 6-tier algebraic fundamental derivation cascade to handle missing financial API data for NSE and global markets.",
     shipped: "2026-08-30",
@@ -1060,7 +1060,7 @@ export const BUILDS: readonly Build[] = [
       "Given any stock symbol, AlphaMind computes technical signals (14-period RSI, SMA 50/200 golden/death-crosses, 6-month momentum, volume breakout ratios) and fundamental health metrics, fusing them into a single weighted recommendation (60% fundamental / 40% technical → Strong Buy through Avoid). To resolve the pervasive issue of free-tier financial APIs returning 0.0% or null on mid/small-cap fundamentals, AlphaMind executes a 6-tier mathematical derivation cascade: live API data → verified static NSE blue-chip catalog → algebraic derivation from (P/B) / (P/E) → derivation from EPS and Book Value → derivation from ROA scaled by leverage → operating margin approximations. It also generates publication-grade PDF research digests and invoices using custom two-pass ReportLab canvases for exact page numbering.",
 
     whyItMatters:
-      "Free financial data feeds (like yfinance and Finnhub) are notoriously incomplete precisely where retail investors need analysis most — on smaller and mid-cap equities. Rather than silently passing broken zeroes into scoring models, AlphaMind implements rigorous quantitative accounting math to back-calculate missing balance sheet metrics. It demonstrates true domain engineering: structured FastAPI architecture (service layers, OAuth2 JWT auth, Alembic migrations), two-pass PDF rendering, and clear financial disclaimer boundaries.",
+      "Free financial data feeds (like yfinance and Finnhub) are notoriously incomplete precisely where retail investors need analysis most: on smaller and mid-cap equities. Rather than silently passing broken zeroes into scoring models, AlphaMind implements rigorous quantitative accounting math to back-calculate missing balance sheet metrics. It demonstrates true domain engineering: structured FastAPI architecture (service layers, OAuth2 JWT auth, Alembic migrations), two-pass PDF rendering, and clear financial disclaimer boundaries.",
 
     highlights: [
       "6-tier algebraic fallback cascade deriving missing ROE and financial ratios when free API feeds return null: (P/B) / (P/E) = EPS / Book Value = ROE",
@@ -1184,7 +1184,7 @@ export const BUILDS: readonly Build[] = [
   },
   {
     slug: "ai-terminal-assistant",
-    title: "AI Terminal Assistant — Foundational CLI Conversational System",
+    title: "AI Terminal Assistant: Foundational CLI Conversational System",
     oneLine:
       "A lightweight terminal-based conversational assistant in Python implementing rule-based intent routing, dynamic web automation actions, and graceful search fallback loops.",
     shipped: "2026-08-30",
@@ -1198,7 +1198,7 @@ export const BUILDS: readonly Build[] = [
     difficulty: "first-build",
 
     whatItDoes:
-      "Takes text input from the user in a terminal interface and responds through layered interaction patterns: conversational dialogue (mood check-ins, motivation, empathy responses), system diagnostics, and direct automation actions — launching target platforms like Netflix, Spotify, Google, and email clients on demand. When a query falls outside predefined action trees, the assistant gracefully redirects the search query to a live Google search rather than failing silently, ensuring the user always reaches a useful outcome.",
+      "Takes text input from the user in a terminal interface and responds through layered interaction patterns: conversational dialogue (mood check-ins, motivation, empathy responses), system diagnostics, and direct automation actions, launching target platforms like Netflix, Spotify, Google, and email clients on demand. When a query falls outside predefined action trees, the assistant gracefully redirects the search query to a live Google search rather than failing silently, ensuring the user always reaches a useful outcome.",
 
     whyItMatters:
       "Every complex agent architecture begins with the fundamental loop: Input → Intent Classification → Action Execution / Dialogue Response → Fallback Grace. This build serves as the essential beginner reference for understanding conversational systems from first principles in standard Python without external cloud dependencies, establishing the foundational mental model before layering in LLMs, tool-calling chains, or vector stores.",
@@ -1320,7 +1320,7 @@ export const BUILDS: readonly Build[] = [
   },
   {
     slug: "ai-finance-manager-receipt-scanner",
-    title: "AI Finance Manager — Personal Finance Tracker with Automated Receipt Scanning",
+    title: "AI Finance Manager: Personal Finance Tracker with Automated Receipt Scanning",
     oneLine:
       "A full-stack personal finance platform combining multimodal Gemini receipt scanning with Inngest background event jobs, Arcjet rate-limiting, and automated Resend email digests.",
     shipped: "2026-08-30",
@@ -1337,7 +1337,7 @@ export const BUILDS: readonly Build[] = [
       "Users manage multiple accounts (current, savings), track cashflow, and establish dynamic monthly budget thresholds. The core differentiator is multimodal receipt extraction: upload or photograph a physical receipt, and Gemini 2.0 Flash extracts the total amount, purchase date, merchant name, line items, and expense category automatically into structured Prisma database entries without manual typing. Recurring transaction cycles, monthly budget-limit evaluations, and personalized financial health digests run as asynchronous background jobs via Inngest. Budget threshold alerts and monthly financial reports are composed with React Email and delivered via Resend.",
 
     whyItMatters:
-      "Manual data entry is the primary failure mode of personal budgeting tools — the friction of typing in every grocery slip or coffee receipt causes user abandonment within weeks. Automating data capture with vision models directly solves the product's highest friction point rather than tacking on an unrelated chatbot. Backed by Inngest event queues, Clerk authentication, and Arcjet shield rate-limiting, it represents a production-grade blueprint for modern AI-driven financial SaaS.",
+      "Manual data entry is the primary failure mode of personal budgeting tools: the friction of typing in every grocery slip or coffee receipt causes user abandonment within weeks. Automating data capture with vision models directly solves the product's highest friction point rather than tacking on an unrelated chatbot. Backed by Inngest event queues, Clerk authentication, and Arcjet shield rate-limiting, it represents a production-grade blueprint for modern AI-driven financial SaaS.",
 
     highlights: [
       "Multimodal Gemini 2.0 vision extraction transforming raw camera receipt photos into validated JSON transactions",
@@ -1461,7 +1461,7 @@ export const BUILDS: readonly Build[] = [
   },
   {
     slug: "mule-account-detection-pipeline",
-    title: "Mule Account Detection — Money Laundering Detection Pipeline",
+    title: "Mule Account Detection: Money Laundering Detection Pipeline",
     oneLine:
       "An end-to-end AML fraud pipeline processing 400M+ banking transactions across 187 engineered features with LightGBM and XGBoost gradient-boosted ensembles (0.9830 AUC-ROC).",
     shipped: "2026-08-30",
@@ -1597,7 +1597,7 @@ export const BUILDS: readonly Build[] = [
   },
   {
     slug: "fitbuddy-voice-workout-assistant",
-    title: "FitBuddy — Voice-Controlled Workout Assistant",
+    title: "FitBuddy: Voice-Controlled Workout Assistant",
     oneLine:
       "A hands-free voice-driven workout companion built in Streamlit that generates dynamic exercise routines, manages synchronized set countdowns, and speaks audio cues via pyttsx3.",
     shipped: "2026-08-30",
@@ -1611,7 +1611,7 @@ export const BUILDS: readonly Build[] = [
     difficulty: "first-build",
 
     whatItDoes:
-      "Say a muscle group ('chest', 'legs', 'back') or a trigger command ('okay start'), and FitBuddy generates a targeted routine (3 randomized exercises per muscle group), then guides you through 30-second set timers with audio countdowns and spoken feedback via local text-to-speech — keeping your hands free and eyes off the screen mid-set. Workout logs track duration, calories burned, and frequency, rendered on an interactive Altair dashboard.",
+      "Say a muscle group ('chest', 'legs', 'back') or a trigger command ('okay start'), and FitBuddy generates a targeted routine (3 randomized exercises per muscle group), then guides you through 30-second set timers with audio countdowns and spoken feedback via local text-to-speech, keeping your hands free and eyes off the screen mid-set. Workout logs track duration, calories burned, and frequency, rendered on an interactive Altair dashboard.",
 
     whyItMatters:
       "Touching a phone screen with sweaty hands mid-set breaks training cadence and momentum. Voice interaction is the natural ergonomic modality for physical training. FitBuddy demonstrates how to implement a complete bi-directional voice loop (Speech-to-Text input → Intent state machine → Text-to-Speech audio cues) inside Streamlit, turning a lightweight Python framework into an interactive workout companion.",
@@ -1738,7 +1738,7 @@ export const BUILDS: readonly Build[] = [
   },
   {
     slug: "linux-command-system-ssh-controller",
-    title: "Linux Command System via SSH — Remote OS Control from the Terminal",
+    title: "Linux Command System via SSH: Remote OS Control from the Terminal",
     oneLine:
       "An interactive Python CLI tool for administering remote Linux hosts over SSH, executing file operations, user management, and package installation from a single terminal.",
     shipped: "2026-08-30",
@@ -1755,7 +1755,7 @@ export const BUILDS: readonly Build[] = [
       "Authenticate into remote Linux instances via SSH credentials or key-pairs, then execute administrative tasks (file CRUD, directory navigation, user creation/deletion, yum/apt package installs, and permission modifications) through an interactive CLI menu that translates requests into remote shell executions without leaving the local terminal session.",
 
     whyItMatters:
-      "Understanding how to programmatically drive remote operating systems over SSH is foundational to all DevOps and infrastructure automation. This build serves as the direct first-principles baseline for remote systems administration — establishing how SSH channels, stdin/stdout streams, and exit codes operate before progressing to higher-level autonomous agents (such as SYNAPSE) that layer in AST safety gates and verification loops.",
+      "Understanding how to programmatically drive remote operating systems over SSH is foundational to all DevOps and infrastructure automation. This build serves as the direct first-principles baseline for remote systems administration, establishing how SSH channels, stdin/stdout streams, and exit codes operate before progressing to higher-level autonomous agents (such as SYNAPSE) that layer in AST safety gates and verification loops.",
 
     highlights: [
       "Interactive CLI menu interface mapping administrative requests to parameterized remote Bash commands",
@@ -1874,7 +1874,7 @@ export const BUILDS: readonly Build[] = [
   },
   {
     slug: "fitladder-fitness-recomposition-tracker",
-    title: "Fitladder — Fitness, Workout & Body Recomposition Tracker",
+    title: "Fitladder: Fitness, Workout & Body Recomposition Tracker",
     oneLine:
       "An offline-first Flutter mobile application for tracking 6-day workout splits, budget-aware macro planning, and body recomposition metrics with Riverpod state architecture.",
     shipped: "2026-08-30",
@@ -2010,7 +2010,7 @@ export const BUILDS: readonly Build[] = [
   },
   {
     slug: "reporadar-github-health-analyzer",
-    title: "RepoRadar — AI-Powered GitHub Repository Health Analyzer",
+    title: "RepoRadar: AI-Powered GitHub Repository Health Analyzer",
     oneLine:
       "A real-time repository health auditor running parallel 6-dimension static analysis (Radon, Bandit, CI/CD, Tests) with live SSE event streaming and a 4-tier LLM fallback chain.",
     shipped: "2026-08-30",

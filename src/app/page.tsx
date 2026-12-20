@@ -1,3 +1,4 @@
+import { CoursesPanel } from "@/components/site/landing/courses-panel";
 import { LandingHeader } from "@/components/site/landing/landing-header";
 import { LandingHero } from "@/components/site/landing/landing-hero";
 import { Resolution } from "@/components/site/landing/resolution";
@@ -18,7 +19,7 @@ import { SITE } from "@/lib/site";
 /**
  * The landing page.
  *
- * Seven screens, each a panel that closes over the one before it on the mark's
+ * Eight screens, each a panel that closes over the one before it on the mark's
  * own diagonal. Read top to bottom it is one movement from dispersed to
  * resolved, which is the mark read backwards: horizontal shards gathering into
  * an animal. The opening screen runs the shatter field live and sits off-axis;
@@ -26,22 +27,25 @@ import { SITE } from "@/lib/site";
  * and the only place the mark appears whole.
  *
  * Two things count down the page and they are the same argument twice. The
- * hinge angle goes 16, 13, 10, 7, 4, 0, so the stack comes to rest exactly at
+ * hinge angle goes 16, 13, 10, 7, 5, 3, 0, so the stack comes to rest exactly at
  * the resolution. The shard cluster on each panel's leading edge goes 3, 3, 2,
- * 2, 1, 0, so the seam loses its shatter over the same distance and the last
+ * 2, 1, 1, 0, so the seam loses its shatter over the same distance and the last
  * one is a clean line. Neither is announced and nothing depends on noticing
  * either.
  *
  * The register changes every panel on purpose, so no two screens look like the
  * same template: prose over a shader, then a single enormous digit on inverted
  * ground, then three drifting statements, then a mono data table, then a
- * hairline path, then a dense definition list, then one centred mark.
+ * hairline path, then the two words that name the courses, then a dense
+ * definition list, then one centred mark.
  *
- * "The count" is the one inverted screen. It is also the only screen whose
- * content is drawn by the panel's own arrival rather than revealed by it.
+ * Two screens are inverted: "The count", which is the proof, and "Courses",
+ * which is the offer. Nothing else on the page earns the contrast. The count is
+ * also the only screen whose content is drawn by the panel's own arrival rather
+ * than revealed by it.
  *
- * The footer is not the eighth screen. It sits underneath, fixed, and the stack
- * slides off it: after seven panels of things closing over each other, scroll
+ * The footer is not the ninth screen. It sits underneath, fixed, and the stack
+ * slides off it: after eight panels of things closing over each other, scroll
  * position has stopped meaning progress, and being uncovered rather than
  * arriving is the one gesture that reads as "nothing further will close over
  * this". Pure CSS, so it costs the timeline graph nothing.
@@ -115,7 +119,11 @@ export default function Home() {
             <HowItWorks />
           </HingePanel>
 
-          <HingePanel title="What this is not" hinge={4} shards={1}>
+          <HingePanel title="Courses" hinge={5} shards={1} ground="flip">
+            <CoursesPanel />
+          </HingePanel>
+
+          <HingePanel title="What this is not" hinge={3} shards={1}>
             <WhatThisIsNot />
           </HingePanel>
 

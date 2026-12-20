@@ -16,6 +16,9 @@ const ROUTES = [
   "/privacy",
   "/terms",
   "/pricing",
+  "/courses",
+  "/contact",
+  "/ambassadors",
 ] as const;
 
 export default function sitemap(): MetadataRoute.Sitemap {

@@ -3,6 +3,7 @@ import * as React from "react";
 import Link from "next/link";
 import { Clauses, type ClauseItem } from "@/components/site/clause";
 import { LandingHeader } from "@/components/site/landing/landing-header";
+import { Ledger } from "@/components/site/ledger";
 import { NextDoors } from "@/components/site/next-doors";
 import { PageMasthead } from "@/components/site/page-masthead";
 import { PageSection } from "@/components/site/page-section";
@@ -12,6 +13,9 @@ import { JsonLd } from "@/components/ui/json-ld";
 import { breadcrumbNode, webPageNode } from "@/lib/json-ld";
 import { pageMetadata } from "@/lib/page-meta";
 import { BrandName } from "@/components/ui/brand-name";
+import { COURSE_DAYS } from "@/lib/courses";
+import { COURSE_LENGTH, ENTRY_OFFERS } from "@/lib/plans";
+import { REFUNDS } from "@/lib/refunds";
 import { SITE } from "@/lib/site";
 
 /**
@@ -148,28 +152,44 @@ const CLAUSES: readonly ClauseItem[] = [
     ),
   },
   {
-    heading: "Paying for a plan",
+    heading: "Paying for a course",
     answer: "The price on the pricing page is the price. Nothing is charged on this site.",
     body: (
       <>
         <p>
-          Every plan, its price in rupees and its terms are on the{" "}
+          Every price is in rupees, GST included, on the{" "}
           <Link
             href="/pricing"
             className="text-accent-ink underline decoration-line underline-offset-4 hover:decoration-accent-ink"
           >
             pricing page
           </Link>
-          . A seat is claimed by message on Instagram, and no payment is taken
-          through this website.
+          . College prices go by the year you are in on the day you join. No
+          payment is taken through this website.
         </p>
         <p>
-          School plans bill monthly with a two-month maximum term and can be
-          cancelled after the first month. The Strangers deposit is returned
-          once five strangers or one paying user are proven. The Trial Build is
-          credited in full against any plan. No plan includes a job guarantee.
+          Before you pay, you receive five things in writing: your dates, your
+          teacher, your AI subscription and what it costs us, your total, and the
+          refund terms printed on this page. Do not pay before you have them.
+        </p>
+        <p>
+          The Trial Week comes off the price of a course you join after it, in
+          full. So does the school Trial Build.
         </p>
       </>
+    ),
+  },
+  {
+    heading: "The AI subscription",
+    answer: "Paid for by us, until your course ends.",
+    body: (
+      <p>
+        Which one you get depends on your course, and it is named in writing
+        before you pay. It runs on somebody else&apos;s service and follows that
+        service&apos;s rules, including its minimum age. When your{" "}
+        {COURSE_LENGTH} are over, keeping it is your choice and your cost. We
+        will not sign you up for a renewal.
+      </p>
     ),
   },
   {
@@ -249,7 +269,7 @@ export default function TermsPage() {
           shards={2}
           lede={
             <>
-              Nine positions in plain language. The mono line under each heading
+              Every position in plain language. The mono line under each heading
               is the position; the paragraph is the reasoning.
             </>
           }
@@ -259,13 +279,65 @@ export default function TermsPage() {
           </div>
         </PageSection>
 
+        <PageSection
+          id="refunds"
+          title="If you stop"
+          shards={1}
+          lede={
+            <>
+              What you get back when a course ends early. The same for every
+              track, every pack and every class.
+            </>
+          }
+        >
+          <div className="max-w-[60rem]">
+            <Ledger
+              caption={`Refunds on a ${COURSE_DAYS} day course`}
+              columns={[{ head: "When", rowHeader: true }, { head: "You get back" }]}
+              rows={REFUNDS.map((row) => [row.when, row.back])}
+              minWidth="min-w-0"
+            />
+
+            <div className="mt-[clamp(1.25rem,3vw,2rem)] max-w-[68ch] space-y-3 text-[clamp(0.9375rem,1.35vw,1.0625rem)] leading-relaxed text-muted">
+              <p>
+                Day 1 is the day of your first one to one session. To stop, write
+                to us on the{" "}
+                <Link
+                  href="/contact"
+                  className="text-accent-ink underline decoration-line underline-offset-4 hover:decoration-accent-ink"
+                >
+                  contact page
+                </Link>
+                . You do not have to give a reason, and the day you write is the
+                day that counts. The money goes back the way you paid it, within
+                10 working days.
+              </p>
+              <p>
+                What your AI subscription cost is written in your terms before
+                you pay, so you can work out the amount yourself. If you pay in
+                parts, the same terms say how this table works with your split.
+              </p>
+              <p>
+                The {ENTRY_OFFERS.trialWeek.name}, the {ENTRY_OFFERS.trialBuild.name}{" "}
+                and the {ENTRY_OFFERS.discoveryCall.name} are refunded in full
+                until they start, and not after. Institution plans carry their
+                own refund terms in their agreement.
+              </p>
+              <p>
+                None of this takes away a right the law gives you. Where the law
+                gives you more, the law wins.
+              </p>
+            </div>
+          </div>
+        </PageSection>
+
         <PageSection id="the-caveat" title="One caveat" shards={0}>
           <div className="max-w-[62ch] space-y-4 text-[clamp(0.9375rem,1.35vw,1.0625rem)] leading-relaxed text-muted">
             <p>
               This page is written by the people who built the site rather than
               by a lawyer, and it has not been reviewed by one yet. It is an
-              honest statement of position. Until that review, the terms of any
-              plan you buy are the ones stated on the pricing page.
+              honest statement of position. The terms of a course you buy are
+              also sent to you in writing before you pay for it.
             </p>
             <p>
               <BrandName legal />, a {SITE.parent} company, India. Governed by the
@@ -282,7 +354,7 @@ export default function TermsPage() {
               href: "/privacy",
               label: "Privacy",
               detail:
-                "What gets collected, which is nothing, and what changes when that changes.",
+                "What the forms collect, who holds it, and how to get it deleted.",
             },
             {
               href: "/data",
