@@ -39,8 +39,8 @@ export const TRACK_OPTIONS: readonly Option[] = [
 export const PLAN_OPTIONS: readonly Option[] = [
   NOT_SURE,
   { value: "trial-week", label: "Trial Week" },
-  { value: "skilled", label: "Skilled" },
-  { value: "seen", label: "Skilled + Seen" },
+  { value: "builder", label: "Builder" },
+  { value: "standout", label: "Standout" },
   { value: "school", label: "School course" },
   { value: "institution", label: "Programme for an institution" },
   { value: "discovery-call", label: "Discovery Call" },

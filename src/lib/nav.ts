@@ -70,7 +70,7 @@ export const FOOTER_NAV: readonly { heading: string; items: readonly NavItem[] }
       ],
     },
     {
-      heading: "What this is",
+      heading: "About",
       items: [
         { href: "/about", label: "About", live: true },
         { href: "/manifesto", label: "Manifesto", live: true },

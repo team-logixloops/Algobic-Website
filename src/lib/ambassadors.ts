@@ -24,60 +24,21 @@ export type Rank = {
 };
 
 export const RANKS: readonly Rank[] = [
-  {
-    slashes: 1,
-    name: "Scout",
-    does: "You tell people. Your section, your hostel, your group chats. You know who has been meaning to start something.",
-    earns: "Cash when somebody you bring in joins a course.",
-  },
-  {
-    slashes: 2,
-    name: "Host",
-    does: "You get people in a room. A build night, a session between classes, a table at the fest.",
-    earns: "Everything a Scout earns, plus rewards for what you run.",
-  },
-  {
-    slashes: 3,
-    name: "Captain",
-    does: "You run the campus. Scouts and Hosts come to you first, and you come to us.",
-    earns: "The best rewards on the list, and the first pick of the prizes.",
-  },
+  { slashes: 1, name: "Scout", does: "You tell people.", earns: "Cash when someone you bring joins." },
+  { slashes: 2, name: "Host", does: "You run sessions.", earns: "Scout rewards, plus more for every session." },
+  { slashes: 3, name: "Captain", does: "You lead the campus.", earns: "The best rewards, and first pick of the prizes." },
 ] as const;
 
 export const REWARDS: readonly { head: string; body: string }[] = [
-  {
-    head: "Cash rewards",
-    body: "Real money, in rupees. Not points, not coupons.",
-  },
-  {
-    head: "The coolest prizes",
-    body: "Things you would have bought for yourself. No keychains, no pens with our name on them.",
-  },
-  {
-    head: "Incentives that climb",
-    body: "Every slash you add to your name makes the same work worth more.",
-  },
+  { head: "Cash rewards", body: "Real money, in rupees. No points, no coupons." },
+  { head: "The coolest prizes", body: "Things you would buy for yourself." },
+  { head: "Incentives that grow", body: "Every rank earns more than the last." },
 ] as const;
 
-export const RULES: readonly { head: string; answer: string; body: string }[] = [
-  {
-    head: "Say you are an ambassador",
-    answer: "Every time you post or pitch.",
-    body: "You earn from this, and the person listening deserves to know it. It is also what India's advertising rules ask of anyone who is paid to recommend something.",
-  },
-  {
-    head: "Never promise a job",
-    answer: "Or a salary, or a placement, or a seat that is about to run out.",
-    body: "We do not say it, so you cannot either. If you do not know an answer, say that and send them to us.",
-  },
-  {
-    head: "No spam",
-    answer: "Ten real conversations beat a thousand forwards.",
-    body: "Do not message strangers in bulk, and do not hand us anybody's number without asking them first. They fill in the form themselves.",
-  },
-  {
-    head: "You see the reward list first",
-    answer: "In writing, with amounts, before you do any work.",
-    body: "Read it, ask about it, then decide. If the list ever changes, what you have already earned does not.",
-  },
+/** What every ambassador agrees to. The duty behind the first one is ours too. */
+export const RULES: readonly string[] = [
+  "Say you are an ambassador, every time you post or pitch.",
+  "Never promise a job, a salary or a placement.",
+  "No spam. People fill in the form themselves.",
+  "You see the full reward list, with amounts, before you do any work.",
 ] as const;

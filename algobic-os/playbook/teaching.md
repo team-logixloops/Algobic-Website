@@ -54,7 +54,7 @@ Every course runs 70 days, ten weeks, counted from the first one to one session.
 - **Day 1 to 7:** the first rung is finished and somebody has opened it. This is also the week a student can leave with nearly everything back, so it has to be the best week we teach.
 - **By day 30:** a rung that a stranger has used. Refunds end here, so anyone who is drifting gets a call before it, not after. (Our call.)
 - **By day 56:** the thing they came for works.
-- **Last two weeks:** fix, present, and for Skilled + Seen the profile, the resume and the mock interviews.
+- **Last two weeks:** fix, present, and for Standout the profile, the resume and the mock interviews.
 
 ## Fundamentals by track
 

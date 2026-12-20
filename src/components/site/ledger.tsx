@@ -1,5 +1,4 @@
 import * as React from "react";
-import { Rise } from "@/components/ui/scroll-fx";
 
 /**
  * A real table, because comparative content belongs in one.
@@ -47,7 +46,7 @@ export function Ledger({
   highlightRows?: readonly number[];
 }) {
   return (
-    <Rise y={30} className={className}>
+    <div className={className}>
       <div
         role="region"
         aria-label={caption}
@@ -65,7 +64,7 @@ export function Ledger({
                 <th
                   key={column.head}
                   scope="col"
-                  className={`border-y border-line px-[clamp(0.5rem,1.2vw,1rem)] py-[clamp(0.625rem,1.4vw,0.875rem)] font-mono text-micro font-normal text-accent-ink uppercase first:pl-0 last:pr-0 ${
+                  className={`border-y border-line px-[clamp(0.5rem,1.2vw,1rem)] py-[clamp(0.625rem,1.4vw,0.875rem)] text-data font-medium text-muted first:pl-0 last:pr-0 ${
                     column.className ?? ""
                   }`}
                 >
@@ -90,7 +89,7 @@ export function Ledger({
                     <th
                       key={ci}
                       scope="row"
-                      className={`border-b border-line px-[clamp(0.5rem,1.2vw,1rem)] py-[clamp(0.75rem,1.8vw,1.125rem)] align-top font-display text-[clamp(0.875rem,1.3vw,1rem)] font-bold text-foreground first:pl-0 last:pr-0 ${
+                      className={`border-b border-line px-[clamp(0.5rem,1.2vw,1rem)] py-[clamp(0.75rem,1.8vw,1.125rem)] align-top text-[0.9375rem] font-semibold text-foreground first:pl-0 last:pr-0 ${
                         columns[ci]?.className ?? ""
                       }`}
                     >
@@ -99,7 +98,7 @@ export function Ledger({
                   ) : (
                     <td
                       key={ci}
-                      className={`border-b border-line px-[clamp(0.5rem,1.2vw,1rem)] py-[clamp(0.75rem,1.8vw,1.125rem)] align-top font-mono text-data tabular-nums text-muted first:pl-0 last:pr-0 ${
+                      className={`border-b border-line px-[clamp(0.5rem,1.2vw,1rem)] py-[clamp(0.75rem,1.8vw,1.125rem)] align-top text-data tabular-nums text-muted first:pl-0 last:pr-0 ${
                         columns[ci]?.className ?? ""
                       }`}
                     >
@@ -112,6 +111,6 @@ export function Ledger({
           </tbody>
         </table>
       </div>
-    </Rise>
+    </div>
   );
 }

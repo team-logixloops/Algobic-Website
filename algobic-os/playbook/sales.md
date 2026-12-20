@@ -43,8 +43,8 @@ Then stop talking. The answers decide the plan, not the script.
 
 ## Which plan to recommend
 
-- Interviewing this year, or changing jobs: **Skilled + Seen**.
-- First or second year with nobody to impress yet: **Skilled**. Say the other one can wait, because it can.
+- Interviewing this year, or changing jobs: **Standout**.
+- First or second year with nobody to impress yet: **Builder**. Say the other one can wait, because it can.
 - Unsure about us: **Trial Week**, and say the ₹4,999 comes off the course.
 - Unsure about the subject: **Discovery Call**, ₹98.
 - School student: the **Trial Build** session, with the parent present.
@@ -54,7 +54,7 @@ Then stop talking. The answers decide the plan, not the script.
 
 Send this before any payment link. If one line cannot be filled in, the sale is not ready.
 
-> **Your course:** [track], [Skilled / Skilled + Seen]
+> **Your course:** [track], [Builder / Standout]
 > **Dates:** starts [date], ends [date, 70 days later], [n] hours a week
 > **Teacher:** [name], who has made [link]. [n] people share your sessions.
 > **AI:** [product], paid for until your last day, on [your own account / a shared one]. It costs us ₹[n] a month.

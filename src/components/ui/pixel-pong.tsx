@@ -638,7 +638,7 @@ export function PixelPong({ className = "" }: { className?: string }) {
       <p
         ref={hudRef}
         aria-hidden="true"
-        className="pointer-events-none absolute top-0 left-0 z-10 font-mono text-micro text-muted"
+        className="pointer-events-none absolute top-0 left-0 z-10 text-micro text-muted"
       />
 
       <div className="pointer-events-none relative z-10 flex h-full flex-col items-center justify-center text-center">

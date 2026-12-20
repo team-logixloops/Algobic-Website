@@ -50,7 +50,7 @@ export const WHY_NOW: readonly Figure[] = [
   {
     figure: "4:1",
     claim:
-      "People who build business applications without being developers, against professional developers. Roughly 100-120 million to 27.7 million.",
+      "People who build business apps without being developers, against those who are. Roughly 100 to 120 million against 27.7 million.",
     asOf: CHECKED,
     confidence: "verified",
   },
@@ -75,6 +75,6 @@ export const WHY_NOW: readonly Figure[] = [
     asOf: CHECKED,
     confidence: "no-methodology",
     caveat:
-      "Two published figures, neither of which states a method. Directionally consistent, individually unreliable. It is the most useful number on this page and it is the one you should trust least.",
+      "Neither source says how it was measured, so trust this one least.",
   },
 ] as const;

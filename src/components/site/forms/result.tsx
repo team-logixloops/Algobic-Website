@@ -4,9 +4,6 @@ import * as React from "react";
 import Link from "next/link";
 import { SITE } from "@/lib/site";
 
-const BUTTON =
-  "wipe inline-flex min-h-12 items-center justify-center gap-2 border border-foreground px-6 py-3 text-base font-semibold";
-
 /** Submit, plus the truth about what happened if it did not go through. */
 export function Submit({
   pending,
@@ -22,19 +19,16 @@ export function Submit({
       <button
         type="submit"
         disabled={pending}
-        className={`${BUTTON} w-full cursor-pointer bg-foreground text-background transition-colors duration-200 hover:text-foreground focus-visible:text-foreground disabled:cursor-progress disabled:opacity-60 sm:w-auto`}
+        className="action-strong min-h-12 w-full cursor-pointer px-8 py-2.5 text-base font-semibold transition-colors disabled:cursor-progress disabled:opacity-60 sm:w-auto"
       >
         {pending ? "Sending" : children}
-        <span aria-hidden="true" className="slash-glyph">
-          \
-        </span>
       </button>
 
       <div role="alert">
         {failed && !pending ? (
           <p className="mt-4 max-w-[52ch] border-l-[3px] border-accent-ink pl-4 text-[0.9375rem] leading-relaxed text-foreground">
-            That did not go through, and nothing was saved. What you typed is
-            still here, so you can try again. Or{" "}
+            That did not go through, and nothing was saved. Your answers are still
+            here, so try again, or{" "}
             <a
               href={SITE.instagramDm}
               target="_blank"
@@ -76,9 +70,7 @@ export function Sent({ title, children }: { title: React.ReactNode; children: Re
 export function PrivacyLine() {
   return (
     <p className="max-w-[60ch] text-[0.875rem] leading-relaxed text-muted">
-      We use this to reply to you and for nothing else. It is kept in a private
-      Google Sheet and deleted within 12 months unless you join. Want it gone
-      sooner? Say so and it is.{" "}
+      Only used to reply to you. Deleted within 12 months unless you join.{" "}
       {/* A new tab, so reading the policy does not empty a half-filled form. */}
       <Link
         href="/privacy"

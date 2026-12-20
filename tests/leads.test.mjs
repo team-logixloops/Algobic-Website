@@ -53,9 +53,9 @@ test("the smallest valid enquiry becomes a full row", () => {
 });
 
 test("labels reach the sheet, not internal ids", () => {
-  const { row } = parseEnquiry(form({ ...ENQUIRY, track: "web-development", plan: "seen" }));
+  const { row } = parseEnquiry(form({ ...ENQUIRY, track: "web-development", plan: "standout" }));
   assert.equal(row.Track, "Web Development");
-  assert.equal(row.Plan, "Skilled + Seen");
+  assert.equal(row.Plan, "Standout");
 });
 
 test("every missing required field gets its own message", () => {

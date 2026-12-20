@@ -4,7 +4,7 @@ What we charge, why, and what is left after costs. The numbers on the site come 
 
 ## The prices
 
-| | Skilled | Skilled + Seen | Seen adds |
+| | Builder | Standout | Standout adds |
 |---|---|---|---|
 | 1st or 2nd year | ₹19,999 | ₹34,999 | ₹15,000 |
 | 3rd or 4th year | ₹25,999 | ₹41,999 | ₹16,000 |
@@ -22,7 +22,7 @@ These are the founder's own numbers. The round ones lost ₹1 (₹20,000 became 
 | Tactic | What the research found | Used here |
 |---|---|---|
 | **Prices ending in 9** | 69 studies, about 40,000 people. The price looks clearly lower (g = 0.67), but the lift in buying is small (g = 0.13), and one large online test found nothing. | Yes. Costs ₹1. Expect little. |
-| **Dearer option first** | The first number seen sets the scale for the next. Widely accepted, not tested on our page. | Yes. Skilled + Seen is listed first in each stage. |
+| **Dearer option first** | The first number seen sets the scale for the next. Widely accepted, not tested on our page. | Not now. Builder comes first, so the cheaper card is read first. Worth testing the other order once there is traffic. |
 | **A decoy plan** nobody is meant to pick | Works in the lab, weak or absent in real shops. | No. It also clutters the page. |
 | **Nudging to the middle** | Sturdier than decoys. Needs three real options. | Not built. Two packs is simpler to choose from. |
 | **Struck-through prices** | Help only when the discount is large and real. Overused, they lower what people think the thing is worth. | None anywhere. The last five came off on 2026-12-21. One comes back only with a receipt for it. |
@@ -48,7 +48,7 @@ The table is in `algobic-os/private/margins.md`, kept out of git because the rep
 
 1. Run the private margin table with the new number.
 2. Change it in `src/lib/plans.ts` only. The pages, the table and the search data follow.
-3. Run `npm test`. The tests check that prices rise with the year and that Seen costs more than Skilled.
+3. Run `npm test`. The tests check that prices rise with the year and that Standout costs more than Builder.
 4. Anyone already in conversation gets the price they were told.
 5. Write down the date and the old price in `decisions.md`.
 

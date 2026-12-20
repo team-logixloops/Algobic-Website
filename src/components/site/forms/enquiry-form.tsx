@@ -36,12 +36,7 @@ export function EnquiryForm() {
     return (
       <Sent title="Got it.">
         <p>
-          Your message is with us. A person reads it and replies on WhatsApp, at
-          the number you gave.
-        </p>
-        <p>
-          Pay nobody before you have your dates, your teacher, your total and the
-          refund terms in writing.
+          A person reads it and replies on WhatsApp, at the number you gave.
         </p>
       </Sent>
     );
@@ -101,7 +96,7 @@ export function EnquiryForm() {
       <TextField
         {...field("message")}
         label="What do you want to be able to do?"
-        hint="One line is enough. The more specific it is, the better our answer."
+        hint="One line is enough."
         optional
         multiline
         maxLength={1500}

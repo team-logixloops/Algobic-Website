@@ -79,3 +79,13 @@ export function pageMetadata({
         }),
   };
 }
+
+/** `SITE.updated` as a person would write it: "21 December 2026". */
+export function updatedOn(): string {
+  return new Date(`${SITE.updated}T00:00:00Z`).toLocaleDateString("en-IN", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}

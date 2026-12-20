@@ -27,14 +27,14 @@ function NameWithSlash({ name, detail }: { name: string; detail: string }) {
       <p
         className={`font-display leading-none font-bold tracking-[-0.03em] whitespace-nowrap ${
           name.length > 8
-            ? "text-[clamp(1.5rem,6.2vw,3rem)]"
-            : "text-[clamp(2.25rem,9.5vw,4.5rem)]"
+            ? "text-[clamp(1.5rem,5vw,2.25rem)]"
+            : "text-[clamp(2rem,7vw,3rem)]"
         } ${name ? "" : "text-muted"}`}
       >
         {name || "You"}
         <span className="text-accent">\</span>
       </p>
-      <p className="mt-3 truncate font-mono text-data text-muted">{detail}</p>
+      <p className="mt-3 truncate text-data text-muted">{detail}</p>
     </div>
   );
 }
@@ -57,12 +57,10 @@ export function AmbassadorForm() {
         }
       >
         <p>
-          Your application is in. A person reads every one and replies on
-          WhatsApp, whichever way it goes.
+          Your application is in. A person replies on WhatsApp, yes or no.
         </p>
         <p>
-          If it is a yes, the full reward list comes to you in writing before you
-          do any work.
+          If it is a yes, you get the full reward list in writing before you start.
         </p>
       </Sent>
     );
@@ -114,7 +112,7 @@ export function AmbassadorForm() {
       <TextField
         {...field("plan")}
         label="What would you do in your first week?"
-        hint="This is the answer we read first. Be specific: which group, which room, which people."
+        hint="Be specific. This is the answer we read first."
         multiline
         maxLength={1500}
       />
@@ -122,7 +120,7 @@ export function AmbassadorForm() {
       <TextField
         {...field("profile")}
         label="Instagram or LinkedIn"
-        hint="A link or a handle. A small following is fine."
+        hint="A small following is fine."
         optional
         autoCapitalize="none"
         maxLength={200}

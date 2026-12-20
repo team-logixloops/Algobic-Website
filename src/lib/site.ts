@@ -38,9 +38,9 @@ export const SITE = {
     "Tech and non-tech courses that start one to one, with a syllabus written for you and an AI subscription included. Plus every build we ship, for free.",
   /** Long form, for structured data and answer engines. */
   about:
-    "ALGOBIC is where people build the AI projects they see online. The tools solved capability; nobody solved activation. ALGOBIC teaches tech and non-tech skills by building: a course starts with a one to one session, the syllabus is written for that person after it, and a paid AI subscription is included. No degree and no coding background needed. Every build is documented end to end, from the exact prompts through where it broke to what it cost and a live URL anyone can open. ALGOBIC is not a video library, not a tool and not a placement service.",
+    "ALGOBIC is where people build the AI projects they see online. The tools solved capability; nobody solved activation. ALGOBIC teaches tech and non-tech skills by building: a course starts with a one to one session, the syllabus is written for that person after it, and a paid AI subscription is included. No degree and no coding background needed. Every build is documented end to end, from the exact prompts through where it broke to what it cost. ALGOBIC is not a video library, not a tool and not a placement service.",
   shortDescription:
-    "Where people build the AI projects they see online. No coding background required. Every build documented end to end, with a live URL.",
+    "Where people build the AI projects they see online. No coding background required. Every build documented end to end.",
   manifesto: [
     "The job market changed. Education didn't.",
     "Most students graduate. Very few builders do.",

@@ -59,6 +59,10 @@ export function Rise({
   const ref = React.useRef<HTMLDivElement>(null);
 
   useGsap((root) => {
+    /* Already on screen when the script arrives, so already read. Hiding it now
+       to bring it back in is what made pages look like they loaded twice. */
+    if (root.getBoundingClientRect().top < window.innerHeight) return;
+
     const found = select ? Array.from(root.querySelectorAll(select)) : [];
     const targets = found.length
       ? found
@@ -68,7 +72,7 @@ export function Rise({
     gsap.from(targets, {
       y,
       opacity: 0,
-      duration: 1.1,
+      duration: 0.7,
       ease: "expo.out",
       stagger,
       scrollTrigger: { trigger: root, start, once: true },

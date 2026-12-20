@@ -124,6 +124,15 @@ KILL: More than one in five students asks for money back before day 30. Or: 70 d
 REVIEW: with D-010.
 ALSO: margins, reward amounts and the fundamentals by track moved to `algobic-os/private/`, outside git, because the repository is public.
 
+
+## D-012 | 2026-12-21 | Type 2
+
+DECISION: The two packs are called **Builder** (the course and its AI subscription) and **Standout** (Builder plus LinkedIn, resume, interview prep and getting found). "Skilled" and "Skilled + Seen" were only the founder's way of explaining them. Every page is cut to a heading, one sentence and the thing itself, in smaller type. The intro screen, the pinned home page panels, the letter-by-letter headings, the glass folders, the sliding strips, the build wall and the smooth-scroll library are gone from every public page. Questions, legal clauses and code samples fold.
+BET: People who can see the price, the path and the button on one screen act sooner than people who have to read to find them.
+KILL: Contact form sends per visitor fall after the change, measured over four weeks against the four before it.
+REVIEW: 2027-01-31.
+ALSO: The home page appeared to load twice because the scroll library re-measured eight pinned panels about four seconds in, took them out of the page and put them back, and every entrance animation played again. The 15 build demo addresses did not resolve on 2026-12-21, so the "Live demo" link is off (`DEMOS_ONLINE` in `src/lib/builds.ts`) until they do.
+
 ---
 
 ## PRE-REGISTERED READING RULES (written before data exists)

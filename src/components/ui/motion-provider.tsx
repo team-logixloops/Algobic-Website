@@ -99,13 +99,8 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
      * Lenis measured it, the last stretch of the page is not slow or janky, it
      * is unreachable: the wheel keeps firing and the target stops moving.
      *
-     * On `/` the document does grow after init, more than once. Webfonts land
-     * and re-flow six full-height panels. Six ScrollTrigger pins are created
-     * and `pinSpacing: false` changes what the panels below them contribute to
-     * document height. The preloader holds a fixed overlay for the first two
-     * seconds. Any of those can land after Lenis has taken its measurement, and
-     * the last 100svh of the page, which is exactly the curtain the footer
-     * lives in, is what falls off the end.
+     * Webfonts are the usual reason it grows. They land after first paint and
+     * re-flow every heading on the page.
      *
      * `lenis.resize()` first, then `ScrollTrigger.refresh()`: the triggers'
      * start and end positions are resolved against the scroller, so refreshing
@@ -125,13 +120,6 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
         fontSync = window.setTimeout(resync, 60);
       });
     }
-
-    /* The preloader's own release, plus a beat. It holds a fixed, full-screen
-       overlay for 2.2s and drops `data-preload` at 3.6s, and the entrance
-       animations keyed off that attribute are still settling until then. One
-       measurement taken after all of it has finished is cheap insurance against
-       every ordering the first two seconds can produce. */
-    const settleSync = window.setTimeout(resync, 3800);
 
     /* Anything else that changes the document's height: a pin being created,
        an image arriving, a section revealing, a phone collapsing its URL bar.
@@ -153,7 +141,6 @@ export function MotionProvider({ children }: { children: React.ReactNode }) {
 
     return () => {
       if (fontSync) window.clearTimeout(fontSync);
-      window.clearTimeout(settleSync);
       window.removeEventListener("pageshow", onPageShow);
       observer.disconnect();
       lenis.off("scroll", onScroll);

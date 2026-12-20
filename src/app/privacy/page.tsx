@@ -5,12 +5,10 @@ import { Clauses, type ClauseItem } from "@/components/site/clause";
 import { LandingHeader } from "@/components/site/landing/landing-header";
 import { NextDoors } from "@/components/site/next-doors";
 import { PageMasthead } from "@/components/site/page-masthead";
-import { PageSection } from "@/components/site/page-section";
-import { SiteCta } from "@/components/site/site-cta";
 import { SiteFooter } from "@/components/site/site-footer";
 import { JsonLd } from "@/components/ui/json-ld";
 import { breadcrumbNode, webPageNode } from "@/lib/json-ld";
-import { pageMetadata } from "@/lib/page-meta";
+import { pageMetadata, updatedOn } from "@/lib/page-meta";
 import { BrandName } from "@/components/ui/brand-name";
 import { SITE } from "@/lib/site";
 
@@ -288,92 +286,43 @@ export default function PrivacyPage() {
 
       <main className="flex-1">
         <PageMasthead
-          eyebrow="Privacy"
           lines={[{ text: "Asked for," }, { text: "not taken", accentSuffix: "\\" }]}
           label="Asked for, not taken"
+          meta={`Updated ${updatedOn()}`}
           answer={
             <>
-              We hold only what you type into a form and choose to send. It is
-              used to reply to you, kept in a private Google Sheet, never sold,
-              and deleted within 12 months unless you join. No cookies, no
-              advertising trackers. One script counts page views and cannot
-              identify you.
+              We hold only what you send us in a form. It is used to reply to you,
+              never sold, and deleted within 12 months unless you join.
             </>
           }
         />
 
-        <PageSection
-          id="the-policy"
-          title="In full"
-          shards={2}
-          lede={
-            <>
-              Plain answers, in the order people ask them. The mono line under each heading
-              is the answer; the paragraph is why. A policy nobody can read is a
-              trust cost, not a trust signal.
-            </>
-          }
-        >
-          <div className="max-w-[74rem]">
-            <Clauses items={CLAUSES} />
-          </div>
-        </PageSection>
+        <section id="the-policy" aria-label="The policy" className="frame pt-[clamp(2rem,4vw,3rem)]">
+          <Clauses items={CLAUSES} />
+        </section>
 
-        <PageSection id="the-caveat" title="One caveat" shards={0}>
-          <div className="max-w-[62ch] space-y-4 text-[clamp(0.9375rem,1.35vw,1.0625rem)] leading-relaxed text-muted">
-            <p>
-              This page is written by the people who built the site, not by a
-              lawyer. It is an accurate description of what the site does. It is
-              not legal advice.
-            </p>
-            <p>
-              <BrandName legal />, a {SITE.parent} company, India. Reachable through
-              the{" "}
-              <Link
-                href="/contact"
-                className="group inline-flex items-baseline gap-1.5 text-accent-ink underline decoration-line underline-offset-4 hover:decoration-accent-ink"
-              >
-                contact page
-                <span aria-hidden="true" className="slash-glyph">
-                  \
-                </span>
-              </Link>
-              .
-            </p>
-          </div>
-        </PageSection>
-
-        <div className="h-[clamp(2.5rem,7vw,4.5rem)]" />
+        <p className="frame mt-8 text-data leading-relaxed text-muted">
+          <span className="block max-w-[62ch]">
+            Written by the people who built this site, not by a lawyer.{" "}
+            <BrandName legal />, a {SITE.parent} company, India.
+          </span>
+        </p>
 
         <NextDoors
           doors={[
             {
               href: "/terms",
               label: "Terms",
-              detail:
-                "What the build guides promise, what they do not, and who owns what you build.",
             },
             {
               href: "/pricing",
               label: "Pricing",
-              detail: "Every price in rupees, on one page.",
             },
             {
               href: "/about",
               label: "About",
-              detail: "Who is behind this and what it refuses to be.",
             },
           ]}
-        />
-        <SiteCta
-          action={false}
-          line={<>Your number is not a product.</>}
-          body={
-            <>
-              You gave it to us so we could answer you. That is the only thing it
-              gets used for, and one message makes us forget it.
-            </>
-          }
         />
       </main>
 

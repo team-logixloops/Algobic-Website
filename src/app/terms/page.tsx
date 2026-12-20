@@ -7,11 +7,10 @@ import { Ledger } from "@/components/site/ledger";
 import { NextDoors } from "@/components/site/next-doors";
 import { PageMasthead } from "@/components/site/page-masthead";
 import { PageSection } from "@/components/site/page-section";
-import { SiteCta } from "@/components/site/site-cta";
 import { SiteFooter } from "@/components/site/site-footer";
 import { JsonLd } from "@/components/ui/json-ld";
 import { breadcrumbNode, webPageNode } from "@/lib/json-ld";
-import { pageMetadata } from "@/lib/page-meta";
+import { pageMetadata, updatedOn } from "@/lib/page-meta";
 import { BrandName } from "@/components/ui/brand-name";
 import { COURSE_DAYS } from "@/lib/courses";
 import { COURSE_LENGTH, ENTRY_OFFERS } from "@/lib/plans";
@@ -29,8 +28,8 @@ import { SITE } from "@/lib/site";
  *
  * All four are below, in plain language, because a legal page nobody can read
  * is a trust cost rather than a trust signal. The clause shape is the same one
- * `/privacy` uses: a heading a person would search for, a mono line carrying
- * the single fact, and a paragraph explaining it.
+ * `/privacy` uses: a heading a person would search for, the position
+ * in one line, and the full wording under it.
  *
  * ⚠️ Draft, not legal advice, and not a substitute for review.
  *
@@ -40,7 +39,7 @@ import { SITE } from "@/lib/site";
 
 /* 148 characters. It was 169, which a SERP truncates mid-clause. */
 const DESCRIPTION =
-  "Build guides here are provided as-is. The tools they use carry their own terms and prices. What you build is yours, and our figures are measurements.";
+  "Build guides here are provided as-is. The tools they use carry their own terms and prices. What you build is yours, and a course follows the refund table.";
 
 export const metadata: Metadata = pageMetadata({
   path: "/terms",
@@ -125,24 +124,20 @@ const CLAUSES: readonly ClauseItem[] = [
     ),
   },
   {
-    heading: "Our figures are measurements, not promises",
-    answer: "Method attached, confidence marked, no guarantee implied.",
+    heading: "Our figures are not promises",
+    answer: "Sourced and dated, with no guarantee implied.",
     body: (
       <>
         <p>
-          Numbers published on{" "}
+          Every market figure on the{" "}
           <Link
             href="/data"
-            className="group inline-flex items-baseline gap-1.5 text-accent-ink underline decoration-line underline-offset-4 hover:decoration-accent-ink"
+            className="text-accent-ink underline decoration-line underline-offset-4 hover:decoration-accent-ink"
           >
-            data
-            <span aria-hidden="true" className="slash-glyph">
-              \
-            </span>
+            data page
           </Link>{" "}
-          are our own measurements, published with the method, the sample and the
-          date. Figures sourced from elsewhere carry their publisher, the date
-          they were checked at source, and a mark saying how far to trust them.
+          carries the date we checked it, and a note where nobody published how it
+          was measured.
         </p>
         <p>
           A time or a cost printed on a build page describes that build. It is
@@ -249,48 +244,23 @@ export default function TermsPage() {
 
       <main className="flex-1">
         <PageMasthead
-          eyebrow="Terms"
-          lines={[{ text: "As-is, and" }, { text: "yours", accentSuffix: "\\" }]}
-          label="As-is, and yours"
+          lines={[{ text: "The terms", accentSuffix: "\\" }]}
+          label="The terms"
+          meta={`Updated ${updatedOn()}`}
           answer={
             <>
-              Build guides here are provided as-is with no warranty. The tools
-              they use belong to other companies and carry their own terms and
-              their own prices. Anything you build is entirely yours and we claim
-              nothing in it. Our published figures are measurements with a method
-              attached, not guarantees of any outcome.
+              What you build is yours. The free guides come as they are. Courses
+              follow the refund table below.
             </>
           }
         />
 
         <PageSection
-          id="the-terms"
-          title="In full"
-          shards={2}
-          lede={
-            <>
-              Every position in plain language. The mono line under each heading
-              is the position; the paragraph is the reasoning.
-            </>
-          }
-        >
-          <div className="max-w-[74rem]">
-            <Clauses items={CLAUSES} />
-          </div>
-        </PageSection>
-
-        <PageSection
           id="refunds"
-          title="If you stop"
-          shards={1}
-          lede={
-            <>
-              What you get back when a course ends early. The same for every
-              track, every pack and every class.
-            </>
-          }
+          title="If you stop early"
+          lede={<>The same for every course.</>}
         >
-          <div className="max-w-[60rem]">
+          <div className="max-w-[48rem]">
             <Ledger
               caption={`Refunds on a ${COURSE_DAYS} day course`}
               columns={[{ head: "When", rowHeader: true }, { head: "You get back" }]}
@@ -298,30 +268,28 @@ export default function TermsPage() {
               minWidth="min-w-0"
             />
 
-            <div className="mt-[clamp(1.25rem,3vw,2rem)] max-w-[68ch] space-y-3 text-[clamp(0.9375rem,1.35vw,1.0625rem)] leading-relaxed text-muted">
+            <div className="mt-6 max-w-[62ch] space-y-3 leading-relaxed text-muted">
               <p>
-                Day 1 is the day of your first one to one session. To stop, write
-                to us on the{" "}
+                Day 1 is your first one to one session. To stop, write to us on the{" "}
                 <Link
                   href="/contact"
                   className="text-accent-ink underline decoration-line underline-offset-4 hover:decoration-accent-ink"
                 >
                   contact page
                 </Link>
-                . You do not have to give a reason, and the day you write is the
-                day that counts. The money goes back the way you paid it, within
-                10 working days.
+                . No reason needed. The day you write is the day that counts, and
+                the money goes back the way you paid it, within 10 working days.
               </p>
               <p>
-                What your AI subscription cost is written in your terms before
-                you pay, so you can work out the amount yourself. If you pay in
-                parts, the same terms say how this table works with your split.
+                What your AI subscription cost is written in your terms before you
+                pay. If you pay in parts, the same terms say how this table works
+                with your split.
               </p>
               <p>
                 The {ENTRY_OFFERS.trialWeek.name}, the {ENTRY_OFFERS.trialBuild.name}{" "}
-                and the {ENTRY_OFFERS.discoveryCall.name} are refunded in full
-                until they start, and not after. Institution plans carry their
-                own refund terms in their agreement.
+                and the {ENTRY_OFFERS.discoveryCall.name} are refunded in full until
+                they start, and not after. Institution plans carry their own refund
+                terms in their agreement.
               </p>
               <p>
                 None of this takes away a right the law gives you. Where the law
@@ -331,54 +299,34 @@ export default function TermsPage() {
           </div>
         </PageSection>
 
-        <PageSection id="the-caveat" title="One caveat" shards={0}>
-          <div className="max-w-[62ch] space-y-4 text-[clamp(0.9375rem,1.35vw,1.0625rem)] leading-relaxed text-muted">
-            <p>
-              This page is written by the people who built the site rather than
-              by a lawyer, and it has not been reviewed by one yet. It is an
-              honest statement of position. The terms of a course you buy are
-              also sent to you in writing before you pay for it.
-            </p>
-            <p>
-              <BrandName legal />, a {SITE.parent} company, India. Governed by the
-              laws of India.
-            </p>
-          </div>
+        <PageSection id="the-terms" title="Everything else">
+          <Clauses items={CLAUSES} />
         </PageSection>
 
-        <div className="h-[clamp(2.5rem,7vw,4.5rem)]" />
+        <p className="frame mt-8 text-data leading-relaxed text-muted">
+          <span className="block max-w-[62ch]">
+            Written by the people who built this site, and not yet reviewed by a
+            lawyer. The terms of a course are also sent to you in writing before you
+            pay. <BrandName legal />, a {SITE.parent} company, governed by the laws of
+            India.
+          </span>
+        </p>
 
         <NextDoors
           doors={[
             {
               href: "/privacy",
               label: "Privacy",
-              detail:
-                "What the forms collect, who holds it, and how to get it deleted.",
             },
             {
               href: "/data",
               label: "Data",
-              detail:
-                "The figures this refers to, with the method and the confidence mark on each.",
             },
             {
               href: "/builds",
               label: "Builds",
-              detail: "The guides this page is about. Every one, start to finish.",
             },
           ]}
-        />
-        <SiteCta
-          line={<>Whatever you build stays yours.</>}
-          body={
-            <>
-              That one is a term we are bound by, not a mood. Everything else on
-              this page is dated, because it describes a site as it stands
-              today, and the date moves when the site does. What is on offer
-              right now is being told when the next build ships.
-            </>
-          }
         />
       </main>
 

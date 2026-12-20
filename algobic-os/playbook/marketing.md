@@ -4,9 +4,9 @@ How people find us, and what we say when they do.
 
 ## The one idea
 
-**Get skilled. Get seen\\** Most courses sell the first half. People who are good at something and invisible stay where they are. That gap is ours, and it works for a coder and a copywriter alike.
+**Get skilled. Get seen\\** The two packs are named **Builder** and **Standout**. Most courses sell the first half. People who are good at something and invisible stay where they are. That gap is ours, and it works for a coder and a copywriter alike.
 
-There is real evidence behind it. An experiment on more than 20 million LinkedIn members found that moderately weak ties, the people you half know, led to more job moves than close friends. You cannot be half known by someone who has never seen your work. That is the argument for Skilled + Seen, and it is the only statistic we need for it.
+There is real evidence behind it. An experiment on more than 20 million LinkedIn members found that moderately weak ties, the people you half know, led to more job moves than close friends. You cannot be half known by someone who has never seen your work. That is the argument for Standout, and it is the only statistic we need for it.
 
 ## Who we are talking to
 
@@ -56,7 +56,7 @@ Spend nothing on ads until strangers who were not paid for have joined. Ads make
 
 ## Teaching people to be seen
 
-This is what a Skilled + Seen student learns, and the rules apply to us as well.
+This is what a Standout student learns, and the rules apply to us as well.
 
 - **The headline says what you make,** not what you study. "I build booking sites for clinics", not "Aspiring developer".
 - **The first three posts are the first three builds.** What it does, one thing that broke, a link.

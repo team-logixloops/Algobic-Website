@@ -9,6 +9,7 @@ import { TheGap } from "@/components/site/the-gap";
 import { ToolsTeaser } from "@/components/site/tools-teaser";
 import { WhatThisIsNot } from "@/components/site/what-this-is-not";
 import { WorkTeaser } from "@/components/site/work-teaser";
+import { MotionProvider } from "@/components/ui/motion-provider";
 import { Seam } from "@/components/ui/seam";
 import { WORK } from "@/lib/work";
 
@@ -44,6 +45,7 @@ export default function HomepagePreview() {
   const hasWork = WORK.length > 0;
 
   return (
+    <MotionProvider>
     <div className="flex min-h-[100svh] flex-col">
       <SiteHeader />
 
@@ -78,10 +80,10 @@ export default function HomepagePreview() {
         <Seam />
         <StartCta />
 
-        <div className="h-[clamp(3rem,8vw,6rem)]" />
       </main>
 
       <SiteFooter />
     </div>
+    </MotionProvider>
   );
 }

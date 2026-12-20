@@ -38,7 +38,7 @@ export function Hero() {
         <GlitchField />
       </div>
 
-      <div className="mx-auto grid max-w-[110rem] items-start gap-[clamp(2.5rem,6vw,4.5rem)] px-[max(1rem,4vw)] pt-[clamp(3rem,9vw,6rem)] pb-[clamp(2rem,6vw,4rem)] lg:grid-cols-[1.05fr_1fr]">
+      <div className="mx-auto grid max-w-[76rem] items-start gap-[clamp(2.5rem,6vw,4.5rem)] px-[max(1rem,4vw)] pt-[clamp(3rem,9vw,6rem)] pb-[clamp(2rem,6vw,4rem)] lg:grid-cols-[1.05fr_1fr]">
         <div>
           <p className="eyebrow text-eyebrow rise">Build before they do</p>
 
@@ -78,7 +78,7 @@ export function Hero() {
               it is not this one. */}
           <Link
             href="/start"
-            className="group rise mt-[clamp(1.5rem,3.5vw,2.25rem)] inline-flex items-baseline gap-2 font-mono text-data text-accent-ink uppercase"
+            className="group rise mt-[clamp(1.5rem,3.5vw,2.25rem)] inline-flex items-baseline gap-2 text-data text-accent-ink uppercase"
             style={{ "--d": "560ms" } as React.CSSProperties}
           >
             Start with this one

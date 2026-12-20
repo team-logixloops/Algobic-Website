@@ -18,7 +18,7 @@ The older files one folder up still hold: `brand.md` is who we are, `design.md` 
 ## What we sell, in five lines
 
 1. Fundamental courses, six tech and six non-tech. Same path, same price, 70 days, for every track.
-2. **Skilled** is the course plus a paid AI subscription that lasts until the course ends. **Skilled + Seen** adds LinkedIn, resume, interview prep and getting found.
+2. **Builder** is the course plus a paid AI subscription that lasts until the course ends. **Standout** adds LinkedIn, resume, interview prep and getting found.
 3. The price follows the year the buyer is in. Earlier is cheaper. School is priced by class. GST is always included.
 4. The syllabus is written after a one to one session, so it is never published. The seven steps are published instead.
 5. Nobody pays before they have five things in writing: dates, teacher, AI subscription, total, refund terms.

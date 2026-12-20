@@ -6,6 +6,13 @@
  * eventual move to a database.
  */
 
+/**
+ * Whether the `liveUrl` demos can be opened. On 2026-12-21 none of the fifteen
+ * addresses existed, so every "Live demo" link was dead. Turn this on once they
+ * resolve, and the link comes back on every build page.
+ */
+export const DEMOS_ONLINE: boolean = false;
+
 export type Build = {
   slug: string;
   title: string;

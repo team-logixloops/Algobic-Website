@@ -15,12 +15,12 @@ export function WorkTeaser() {
   if (work.length === 0) return null;
 
   return (
-    <section className="mx-auto max-w-[110rem] px-[max(1rem,4vw)]">
+    <section className="mx-auto max-w-[76rem] px-[max(1rem,4vw)]">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
         <h2 className="eyebrow text-eyebrow">Harder things, built here</h2>
         <Link
           href="/work"
-          className="group inline-flex items-baseline gap-2 font-mono text-micro text-muted uppercase transition-colors hover:text-foreground"
+          className="group inline-flex items-baseline gap-2 text-micro text-muted uppercase transition-colors hover:text-foreground"
         >
           All case studies
           <span aria-hidden="true" className="slash-glyph">
@@ -52,12 +52,12 @@ export function WorkTeaser() {
                   on the card rather than waiting for the click. */}
               <span className="mt-1 border-t border-line pt-3">
                 <span className="eyebrow text-eyebrow block">The catch</span>
-                <span className="mt-1.5 block max-w-[46ch] font-mono text-micro text-muted">
+                <span className="mt-1.5 block max-w-[46ch] text-micro text-muted">
                   {study.theCatch}
                 </span>
               </span>
 
-              <span className="mt-auto flex flex-wrap items-center gap-x-2 gap-y-1 pt-3 font-mono text-micro text-muted">
+              <span className="mt-auto flex flex-wrap items-center gap-x-2 gap-y-1 pt-3 text-micro text-muted">
                 <span>{study.stack.join(" + ")}</span>
                 <span aria-hidden="true">·</span>
                 <span>{formatCost(study.cost)} to run</span>

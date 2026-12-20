@@ -1,7 +1,5 @@
 import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Inter, Orbitron } from "next/font/google";
-import { MotionProvider } from "@/components/ui/motion-provider";
-import { Preloader } from "@/components/ui/preloader";
 import { embedJsonLd } from "@/lib/json-ld";
 import { SITE } from "@/lib/site";
 import "./globals.css";
@@ -105,33 +103,12 @@ export const viewport: Viewport = {
 };
 
 /**
- * Applies the stored theme before first paint so there is no flash, marks the
- * document as scripted, and decides whether the preloader runs.
+ * Applies the stored theme before first paint so there is no flash, and marks
+ * the document as scripted.
  *
- * The `js` class is the second job and it is not decorative. `/builds` reserves
- * three screens of scroll for a plane that only JavaScript can rotate into
- * place, so without this class the page has no way to know it should collapse
- * that shell to its resting state. It is set here rather than anywhere else for
- * the same reason the theme is: it has to be true during parse, before the
- * first frame, or the correction is itself a flash. See the `html:not(.js)`
- * block in `globals.css`.
- *
- * `data-preload` is the third job and it is here for that same reason. The
- * preloader is a full-screen overlay that runs every time the home page is
- * loaded, and only on the home page. Deciding that in React means rendering the
- * overlay on `/builds` too, painting it, and then removing it from an effect,
- * which is a flash of a cover on a page that never wanted one. Read during
- * parse, it is simply an attribute that is either there or not before anything
- * is painted.
- *
- * No `try` around it: nothing here touches storage, so there is nothing to
- * throw. It was gated on `sessionStorage` at first, to show once per session.
- * That is not what the site wants. Arriving at the home page is the event this
- * marks, and a return to it is the same arrival.
- *
- * Returning to `/` without a document load is the case this cannot see, since
- * the script runs once per document. `preloader.tsx` watches the pathname and
- * re-stamps the attribute for that.
+ * The `js` class is the second job. Tabs hide every panel but one, and without
+ * JavaScript nothing could switch them, so `html:not(.js)` shows them all. It is
+ * set during parse, like the theme, so the correction is never itself a flash.
  *
  * A bare `<script>`, deliberately, and it must stay one.
  *
@@ -155,7 +132,7 @@ export const viewport: Viewport = {
  * guidance: structured data is not executable code, so a native tag is right
  * and `next/script` is the wrong tool for it.
  */
-const themeScript = `(function(){var d=document.documentElement;d.classList.add("js");try{var t=localStorage.getItem("algobic-theme");if(!t){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}if(t==="dark"){d.classList.add("dark")}d.style.colorScheme=t}catch(e){}var p=location.pathname.replace(/\\/+$/,"");if(p===""){d.setAttribute("data-preload","")}})()`;
+const themeScript = `(function(){var d=document.documentElement;d.classList.add("js");try{var t=localStorage.getItem("algobic-theme");if(!t){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}if(t==="dark"){d.classList.add("dark")}d.style.colorScheme=t}catch(e){}})()`;
 
 // Emitted as separate blocks rather than one @graph: every validator reads a
 // top-level @type, and some skip graph-wrapped nodes entirely.
@@ -267,12 +244,7 @@ export default function RootLayout({
       {/* Extensions (ColorZilla, Grammarly, password managers) stamp attributes
           on <body> before React hydrates, which reads as a mismatch. */}
       <body className="min-h-full flex flex-col" suppressHydrationWarning>
-        {/* First child on purpose. WebKit holds a streamed response until 1024
-            bytes have arrived, so the overlay's markup belongs in the earliest
-            bytes of the body rather than after a page's worth of sections. Its
-            own stacking is absolute, so document order buys nothing else. */}
-        <Preloader />
-        <MotionProvider>{children}</MotionProvider>
+        {children}
       </body>
     </html>
   );

@@ -31,17 +31,9 @@ export type Track = {
   towards: string;
 };
 
-export const SIDES: readonly { id: SideId; label: string; line: string }[] = [
-  {
-    id: "tech",
-    label: "Tech",
-    line: "Six classics, from the fundamentals up. You do not need to have written a line of code.",
-  },
-  {
-    id: "non-tech",
-    label: "Non-tech",
-    line: "Six skills that get paid without writing code. Same path, same price, same standard.",
-  },
+export const SIDES: readonly { id: SideId; label: string }[] = [
+  { id: "tech", label: "Tech" },
+  { id: "non-tech", label: "Non-tech" },
 ] as const;
 
 export const TRACKS: readonly Track[] = [
@@ -49,73 +41,73 @@ export const TRACKS: readonly Track[] = [
     id: "web-development",
     name: "Web Development",
     side: "tech",
-    towards: "A site on your own domain that a stranger can open and use.",
+    towards: "A site on your own domain.",
   },
   {
     id: "app-development",
     name: "App Development",
     side: "tech",
-    towards: "An app running on a real phone, in somebody else's hand.",
+    towards: "An app running on a real phone.",
   },
   {
     id: "python",
     name: "Python",
     side: "tech",
-    towards: "Scripts that do a boring job for you while you do something else.",
+    towards: "Scripts that do boring jobs for you.",
   },
   {
     id: "data-analytics",
     name: "Data Analytics",
     side: "tech",
-    towards: "A dashboard that answers a question somebody actually asked.",
+    towards: "A dashboard that answers a real question.",
   },
   {
     id: "machine-learning",
     name: "Machine Learning",
     side: "tech",
-    towards: "A model you trained, and a straight account of when it is wrong.",
+    towards: "A model you trained and can explain.",
   },
   {
     id: "dsa",
     name: "Data Structures and Algorithms",
     side: "tech",
-    towards: "Problems solved out loud, the way an interviewer asks for them.",
+    towards: "Problems solved out loud, interview style.",
   },
   {
     id: "digital-marketing",
     name: "Digital Marketing",
     side: "non-tech",
-    towards: "A campaign that ran, with the numbers it got.",
+    towards: "A campaign you ran, with its numbers.",
   },
   {
     id: "graphic-design",
     name: "Graphic Design",
     side: "non-tech",
-    towards: "A set of work that looks like one person made it on purpose.",
+    towards: "A set of work that looks like yours.",
   },
   {
     id: "ui-ux-design",
     name: "UI and UX Design",
     side: "non-tech",
-    towards: "A design you tested on real people and changed because of them.",
+    towards: "A design tested on real people.",
   },
   {
     id: "video-editing",
     name: "Video Editing",
     side: "non-tech",
-    towards: "A reel of finished edits, with a reason for every cut.",
+    towards: "A reel of finished edits.",
   },
   {
     id: "content-writing",
     name: "Content and Copywriting",
     side: "non-tech",
-    towards: "Published pieces with your name on them, not a folder of drafts.",
+    towards: "Published pieces with your name on them.",
   },
   {
     id: "sales",
     name: "Sales and Communication",
     side: "non-tech",
-    towards: "A pitch you have given to real people and fixed after each one.",
+    towards: "A pitch you have given to real people.",
   },
 ] as const;
 
@@ -123,7 +115,7 @@ export function tracksFor(side: SideId): readonly Track[] {
   return TRACKS.filter((track) => track.side === side);
 }
 
-export type PackId = "skilled" | "seen";
+export type PackId = "builder" | "standout";
 
 export type Pack = {
   id: PackId;
@@ -133,34 +125,31 @@ export type Pack = {
 };
 
 /**
- * The two ways to buy a course.
- *
- * The names are the argument: being skilled is one thing, being seen is the
- * other, and most courses sell only the first.
+ * The two ways to buy a course, named for what you are at the end of it.
+ * Builder is the skill. Standout is the skill, and people who know you have it.
  */
 export const PACKS: readonly Pack[] = [
   {
-    id: "skilled",
-    name: "Skilled",
-    line: "The skill, and the AI to do it with.",
+    id: "builder",
+    name: "Builder",
+    line: "Learn the skill.",
     includes: [
-      "A one to one session before anything else",
-      "A syllabus written for you, after that session",
+      "A one to one session first",
+      "A syllabus made for you",
       `A paid AI subscription for all ${COURSE_DAYS} days`,
-      "The build ladder, one rung at a time",
-      "Feedback from a person on every rung",
+      "Real builds, each one checked by a person",
     ],
   },
   {
-    id: "seen",
-    name: "Skilled + Seen",
-    line: "The skill, and the people who should know you have it.",
+    id: "standout",
+    name: "Standout",
+    line: "Learn the skill and get noticed for it.",
     includes: [
-      "Everything in Skilled",
-      "LinkedIn rebuilt around your work",
-      "A resume that points at things people can open",
-      "Interview prep on your own builds",
-      "Get seen: how to show the work so the right people find it",
+      "Everything in Builder",
+      "Your LinkedIn, rebuilt",
+      "Your resume, rebuilt",
+      "Interview practice on your own builds",
+      "Help getting your work seen",
     ],
   },
 ] as const;
@@ -172,75 +161,17 @@ export function pack(id: PackId): Pack {
 export type Step = {
   name: string;
   body: string;
-  /** Which pack the step belongs to. `seen` steps take the second accent. */
+  /** Which pack the step belongs to. */
   pack: PackId;
 };
 
 /** The same seven steps for every track. Order is real: each needs the last. */
 export const PATH_STEPS: readonly Step[] = [
-  {
-    name: "One to one",
-    body: "We talk first. What you already know, what you want to make, and how many hours a week you really have.",
-    pack: "skilled",
-  },
-  {
-    name: "Your syllabus",
-    body: "Written after that talk, for one person. It is why you will not find a syllabus on this page.",
-    pack: "skilled",
-  },
-  {
-    name: "Your AI, switched on",
-    body: `A paid AI subscription, picked for your course and paid for until day ${COURSE_DAYS}. You learn to work with it the way people do in a job, and to catch it when it is wrong.`,
-    pack: "skilled",
-  },
-  {
-    name: "The build ladder",
-    body: "The first rung is small enough to finish. Every rung above it is harder. You move up when the one below works and you can explain it.",
-    pack: "skilled",
-  },
-  {
-    name: "Straight feedback",
-    body: "A person looks at what you made and tells you the next thing to fix. One thing, not twenty.",
-    pack: "skilled",
-  },
-  {
-    name: "Get seen",
-    body: "LinkedIn and resume rebuilt around what you made. Then you learn to show the work, so people find it without you asking.",
-    pack: "seen",
-  },
-  {
-    name: "Interview prep",
-    body: "Mock interviews on your own builds, until the questions stop being a surprise.",
-    pack: "seen",
-  },
-] as const;
-
-/**
- * What a buyer holds before any money moves.
- *
- * These are the facts this site does not state because they differ per person.
- * Promising them in writing is the honest version of leaving them blank, and it
- * is a promise: whoever answers the form sends all five, every time.
- */
-export const IN_WRITING: readonly { head: string; body: string }[] = [
-  {
-    head: "Your dates",
-    body: `The day you start, the day you finish ${COURSE_DAYS} days later, and the hours you need each week.`,
-  },
-  {
-    head: "Your teacher",
-    body: "Who it is, what they have made, and how many people share the session.",
-  },
-  {
-    head: "Your AI",
-    body: "Which subscription you get. It is paid for until your course ends.",
-  },
-  {
-    head: "Your total",
-    body: "The price on the pricing page, GST included, and how it can be split if you want to split it.",
-  },
-  {
-    head: "Your way out",
-    body: "The refund terms, the same ones printed on our terms page.",
-  },
+  { name: "We talk", body: "One to one. What you know and what you want to make.", pack: "builder" },
+  { name: "You get a syllabus", body: "Made for you, after we talk.", pack: "builder" },
+  { name: "You get your AI", body: "Paid for by us until your course ends.", pack: "builder" },
+  { name: "You climb the build ladder", body: "Start small. Each build is harder than the last.", pack: "builder" },
+  { name: "You get feedback", body: "A person checks every build.", pack: "builder" },
+  { name: "You get noticed", body: "LinkedIn and resume, rebuilt around your work.", pack: "standout" },
+  { name: "You practise interviews", body: "Mock interviews on your own builds.", pack: "standout" },
 ] as const;

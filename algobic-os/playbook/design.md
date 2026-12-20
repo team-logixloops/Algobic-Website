@@ -12,15 +12,20 @@ One idea, used with nerve: the backslash. It divides, it points, it counts, it s
 
 | Job | How the slash does it | Where |
 |---|---|---|
-| Separate two things | `Tech\Non-tech`, the switch is the wordmark's own grammar | `courses/track-switch.tsx` |
-| Show progress | The seven steps hang off one long slash that changes colour where "seen" begins | `courses/path.tsx` |
+| Sign a title | Every page heading ends on the accent backslash | `page-masthead.tsx` |
 | Count rank | `Scout\`, `Host\\`, `Captain\\\` | `/ambassadors` |
 | Make it yours | Your name appears with a slash as you type it | `forms/ambassador-form.tsx` |
-| Mark an action | It trails every link and button | everywhere |
+
+The slash is the one bold thing. Everything around it stays quiet: plain Inter for reading, one orange button per screen, a closed list where there are many answers. (Our call, 2026-12-21, after the founder found the pages cluttered.)
 
 **Things that make a page look generated.** Avoid all of them: a grid of three cards with icons, a gradient behind a centred headline, a pill above the title, emoji as bullets, glowing borders, everything fading up on scroll, the same padding on every section, a testimonial carousel, "Trusted by" logos.
 
 ## Page shape
+
+- **Few words.** A page heading, one sentence under it, then the thing itself. If a section needs a paragraph to explain why it exists, cut the section.
+- **Small type.** Headings top out at 4rem on a laptop. Body text is 16 to 17px.
+- **Nothing plays on load.** No intro screen, no pinned panels, no letters that rise in, no fade-up on scroll. The page should look finished on the first frame and stay that way. A scroll library re-measuring pinned panels is what made the home page appear to load twice.
+- **Many answers fold.** Questions, legal clauses and code samples sit closed, with the answer or the position visible.
 
 - One question per section, in the order the reader asks it. The order is in [marketing.md](marketing.md).
 - One main action per screen. A second may exist, outlined, never filled.
@@ -54,7 +59,7 @@ In a published test, forms that followed the basic guidelines were completed cor
 
 ## Choosing between two things
 
-When content splits in two, like tech and non-tech, use two large words and a switch when people know which one is theirs. Use two sections when they need to compare. Keep both halves in the page either way, so search engines and people without scripts get everything, and make each half linkable (`/courses#non-tech`).
+When content splits in two, like tech and non-tech, use plain tabs when people know which one is theirs. Use two sections when they need to compare. Keep both halves in the page either way, so search engines and people without scripts get everything, and make each half linkable (`/courses#non-tech`).
 
 ## Access
 

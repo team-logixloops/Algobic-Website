@@ -2,16 +2,16 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { COURSE_DAYS, PACKS, PATH_STEPS, TRACKS } from "../src/lib/courses.ts";
-import { ENTRY_OFFERS, PLANS, STAGES, plansFor, rupees, seenExtra, waitingCost } from "../src/lib/plans.ts";
+import { ENTRY_OFFERS, PLANS, STAGES, plansFor, rupees } from "../src/lib/plans.ts";
 import { REFUNDS } from "../src/lib/refunds.ts";
 
 test("the six course prices are the ones the founder set", () => {
   assert.deepEqual(
     plansFor("college").map((plan) => [plan.id, plan.price]),
     [
-      ["year-1-2-skilled", 19999], ["year-1-2-seen", 34999],
-      ["year-3-4-skilled", 25999], ["year-3-4-seen", 41999],
-      ["working-skilled", 31999], ["working-seen", 49999],
+      ["year-1-2-builder", 19999], ["year-1-2-standout", 34999],
+      ["year-3-4-builder", 25999], ["year-3-4-standout", 41999],
+      ["working-builder", 31999], ["working-standout", 49999],
     ]
   );
   assert.deepEqual(plansFor("school").map((plan) => plan.price), [8499, 11999, 14499]);
@@ -19,9 +19,10 @@ test("the six course prices are the ones the founder set", () => {
 });
 
 test("waiting always costs more and the wider pack is never cheaper", () => {
-  assert.equal(waitingCost(STAGES[0]), 0);
-  for (const stage of STAGES.slice(1)) assert.ok(waitingCost(stage) > 0 && waitingCost(stage, "seen") > 0);
-  for (const stage of STAGES) assert.ok(seenExtra(stage) > 0);
+  STAGES.slice(1).forEach((stage, i) => {
+    for (const { id } of PACKS) assert.ok(stage.prices[id] > STAGES[i].prices[id], `${stage.id} ${id}`);
+  });
+  for (const stage of STAGES) assert.ok(stage.prices.standout > stage.prices.builder, stage.id);
 });
 
 test("every price says GST is included, and no plan carries a struck-through one", () => {
@@ -58,6 +59,15 @@ test("ids are unique, because they are URL fragments", () => {
 });
 
 test("both packs and both kinds of step exist", () => {
-  assert.deepEqual(PACKS.map((pack) => pack.id), ["skilled", "seen"]);
-  assert.deepEqual([...new Set(PATH_STEPS.map((step) => step.pack))], ["skilled", "seen"]);
+  assert.deepEqual(PACKS.map((pack) => pack.id), ["builder", "standout"]);
+  assert.deepEqual([...new Set(PATH_STEPS.map((step) => step.pack))], ["builder", "standout"]);
+});
+
+test("the public text file names both packs and states their real prices", () => {
+  const text = readFileSync(new URL("../public/llms.txt", import.meta.url), "utf8");
+  for (const { id, name } of PACKS) {
+    const line = text.split("\n").find((row) => row.startsWith(`- ${name}: ₹`));
+    assert.ok(line, name);
+    for (const stage of STAGES) assert.ok(line.includes(rupees(stage.prices[id])), `${name} ${stage.id}`);
+  }
 });

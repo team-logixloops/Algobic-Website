@@ -14,12 +14,12 @@ export function ToolsTeaser() {
   const pages = comparisons();
 
   return (
-    <section className="mx-auto max-w-[110rem] px-[max(1rem,4vw)]">
+    <section className="mx-auto max-w-[76rem] px-[max(1rem,4vw)]">
       <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
         <h2 className="eyebrow text-eyebrow">Which tool for what</h2>
         <Link
           href="/tools"
-          className="group inline-flex items-baseline gap-2 font-mono text-micro text-muted uppercase transition-colors hover:text-foreground"
+          className="group inline-flex items-baseline gap-2 text-micro text-muted uppercase transition-colors hover:text-foreground"
         >
           All tool pages
           <span aria-hidden="true" className="slash-glyph">
