@@ -5,6 +5,17 @@
 Stack unchanged: Next 16 / React 19 / Tailwind 4 / motion. Four dependencies. Don't add more.
 **Before writing code:** `AGENTS.md` requires reading `node_modules/next/dist/docs/`. This Next version diverges from training data.
 
+**Amended 2026-12-21 (D-010).** We sell courses now, so four things in this plan changed:
+
+| This plan said | Now |
+|---|---|
+| No backend | Two server actions, `/contact` and `/ambassadors`, that write to a private Google Sheet. Still no database, no login, no payments |
+| `/join`, a third-party hosted form, noindex | Never built. `/contact` replaced it: our own form, our own copy, indexed |
+| No separate `/contact` page (section 8) | `/contact` exists, because it is a working form and not an email address on its own page |
+| Primary menu: Builds, Start, Tools, Answers, Pricing | Courses, Pricing, Builds, Answers, Contact. Everything else is in the footer |
+
+How to write, price and sell any of it is in [`playbook/`](playbook/README.md).
+
 ---
 
 ## 1. THE ONE IDEA BEHIND THE ARCHITECTURE
@@ -37,7 +48,11 @@ Every piece of content points at a permanent page. The site is not a brochure fo
 /data/[slug]             one dataset, one method              ← GEO engine
 /manifesto               the copy
 /about                   what Algobic is, why now (contact details live here)
-/join                    intent capture (hosted form, no backend)     noindex
+/courses                 what we teach and the seven steps           ← owns "what do you teach"
+/pricing                 every price, one page
+/contact                 the form, writes to a Google Sheet
+/ambassadors             the campus programme and its form
+/join                    superseded by /contact, never built
 /privacy                 privacy policy: required, /join collects PII noindex
 /terms                   terms of service                             noindex
 /404                     exists                                       noindex
@@ -257,7 +272,7 @@ Not decoration. `/join` collects name, phone and campus from students in India, 
 
 **`/privacy` must state, plainly:** what's collected · why · who processes it (named) · how long it's kept · how to request deletion · a real contact address.
 
-**`/terms` must state:** that build guides are provided as-is with no warranty · that third-party tools (Lovable, Bolt, Supabase, free tiers) have their own terms and their own costs and pricing changes are not ours · IP position on published builds and prompts · that `/data` figures are our own measurements, cited method included, not guarantees.
+**`/terms` must state:** that build guides are provided as-is with no warranty · that third-party tools (Lovable, Bolt, Supabase, free tiers) have their own terms and their own costs and pricing changes are not ours · IP position on published builds and prompts · that `/data` figures are our own measurements, cited method included, not guarantees. · **since 2026-12-21, the refund table** (`src/lib/refunds.ts`)
 
 Both `noindex`, both excluded from the sitemap, both linked in the footer sitewide. Write them in plain language. A legal page nobody can read is a trust cost, not a trust signal. **Neither is a substitute for actual legal review before you take real data from real students.**
 
@@ -304,6 +319,9 @@ Two pages targeting one query split link equity and let the engine choose, usual
 | how to build *one specific thing* | that `/builds/[slug]` | `/answers` never covers a specific build |
 | what is vibe coding | `/answers/what-is-vibe-coding` | `/about`, `/manifesto` link, never define |
 | tool X vs tool Y | one `/tools/[comparison]` | see slug rule below |
+| what does Algobic teach, *one to one course* in a subject | `/courses` | `/pricing`, `/` link, never list the steps again |
+| Algobic fees, what a course costs | `/pricing` | `/courses` shows the six prices and links |
+| campus ambassador programme | `/ambassadors` | link |
 
 **Before writing any new page:** find its query in this table. If it's absent, add a row. If the owner already exists, you're writing a link, not a page.
 
@@ -577,12 +595,12 @@ Every one of these is addable later without changing a URL. That's the only arch
 | Route noun: `/work` vs `/proof` | 🟡 `/work` chosen; low traffic either way, cheap to change before launch |
 | Which off-site surfaces the founder can actually sustain weekly | 🔴 unanswered: six listed, one per week is the realistic cap |
 | Real `sameAs` profile list | 🔴 only Instagram confirmed to exist |
-| DPDP Act obligations for the `/join` form | 🔴 **unverified:** check at source before collecting real data |
-| Whether `/join` accepts under-18s | 🔴 **decide before launch:** stricter consent rules if yes |
+| DPDP Act obligations for our forms | 🟡 **read in secondary sources 2026-12-21:** duties apply from about May 2027, see `playbook/legal.md`. Not read at source |
+| Whether the forms accept under-18s | 🟢 **resolved 2026-12-21:** no. Adults only, a parent writes for a school student, a child's name is never asked for |
 | Legal review of `/privacy` and `/terms` | 🔴 not done: these are drafts until reviewed |
 | `llms.txt` as a GEO lever | 🟢 **resolved 2026-07-30:** demoted. 97% never read; keep the file, drop the maintenance. |
 | `FAQPage` / `HowTo` rich results | 🟢 **resolved 2026-07-30:** both fully deprecated. Emit for AI extraction only, budget zero SERP lift. |
-| Pricing / paid anything | 🔴 E3 |
+| Pricing / paid anything | 🟢 **resolved 2026-12-21 (D-010):** courses, priced by year. Reasons in `playbook/pricing.md` |
 | Public category noun for the hero | 🔴 needs student language |
 
 ---

@@ -102,6 +102,30 @@ NOTE: `/join` was considered as the page's action and rejected. It needs `/priva
 
 ---
 
+## D-010 | 2026-12-21 | Type 2 (SUPERSEDES the "no courses" part of D-007)
+
+DECISION: Algobic **sells courses**. Twelve fundamental tracks, six tech and six non-tech, all on one path: one to one session, a syllabus written for that person, a paid AI subscription, a build ladder, feedback, then (in the second pack) getting seen and interview practice. Two packs, **Skilled** and **Skilled + Seen**. The price follows the buyer's year, not the subject. The front door to building stays the promise; a course is what is behind it.
+BET: The question everybody asked was "what do you teach". A named track answers it, and a path that starts with a conversation answers it without a generic syllabus. Being skilled and being seen are separate problems, and few courses sell the second.
+KILL: After 30 real conversations, fewer than 3 people have paid. Or: the one to one start costs more hours than the price can carry (see `private/margins.md`).
+REVIEW: 2027-02-15, or after 30 leads, whichever is first.
+REPLACES: the old college tiers (Cold Start, Strangers, Deep End, One to One) and the old school tiers. Institution plans, the ₹98 call and the ₹498 school session stay.
+ALSO: `/courses`, `/contact` and `/ambassadors` exist. This reverses the refusal of a `/contact` page in `website.md` section 8, because it is now a form and not an email address. Forms write to a private Google Sheet through an Apps Script web app, so the site has two server actions and still no database. `/join` was never built and is not needed.
+ALSO: the ambassador programme. Name carries a slash, rank is the number of slashes: Scout, Host, Captain.
+REFUSED: fake struck-through prices, countdowns, "limited seats", job promises, and publishing a syllabus.
+OPEN: which AI plan for which track, legal review. The rest was settled the same day in D-011.
+
+---
+
+## D-011 | 2026-12-21 | Type 2
+
+DECISION: Every course is **70 days**. The AI subscription depends on the course and lasts as long as it. **GST is included** in every price. Refunds follow the table in `playbook/legal.md`: full before the first session, all but the AI cost in week one, half until day 30, nothing after, and the untaught share on any day if we stop. Ambassador rewards are mentioned and their **amounts are never published**. Struck-through prices are gone.
+BET: One length makes the price easy to judge and the AI cost easy to plan. A clear refund table sells better than a vague promise of terms.
+KILL: More than one in five students asks for money back before day 30. Or: 70 days is too short for a beginner to reach the thing they came for in more than a third of courses.
+REVIEW: with D-010.
+ALSO: margins, reward amounts and the fundamentals by track moved to `algobic-os/private/`, outside git, because the repository is public.
+
+---
+
 ## PRE-REGISTERED READING RULES (written before data exists)
 
 | If we observe | Then |

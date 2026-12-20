@@ -6,7 +6,7 @@
 
 ## THE ONE PARAGRAPH
 
-ALGOBIC is where you go to build the thing you scrolled past. Every day people see an AI project on Instagram or LinkedIn, feel the itch, and never build it, not because it's hard, but because nobody shows the path and nobody is waiting for it. We close that gap. No degree, no coding background, no prerequisite: you arrive with an idea you saw, you leave with a thing that exists. We are not a school and we sell no courses. We are the front door to building, for the generation that finally has the tools and has never been shown the door.
+ALGOBIC is where you go to build the thing you scrolled past. Every day people see an AI project on Instagram or LinkedIn, feel the itch, and never build it, not because it's hard, but because nobody shows the path and nobody is waiting for it. We close that gap. No degree, no coding background, no prerequisite: you arrive with an idea you saw, you leave with a thing that exists. You can walk in alone, with everything we publish free, or with us beside you, on a course built around one person (D-010). We are the front door to building, for the generation that finally has the tools and has never been shown the door.
 
 ---
 
@@ -64,7 +64,7 @@ Which makes the pitch self-proving. We don't claim anyone can build good things 
 
 ### What we are not
 
-- **Not a school.** No courses, no modules, no certificates. If AI does it free, we don't sell it.
+- **Not a video library.** No playlist, no certificate for turning up. A course starts with a conversation and the syllabus is written after it. If AI does it free, we don't sell it: we sell the part where a person notices you stopped. *(Was "Not a school. No courses." until D-010, 2026-12-21.)*
 - **Not a tool.** Lovable, Bolt, Replit and Emergent are funded and enormous. We are the layer above them: which one, for what, starting how.
 - **Not a placement service.** We never guarantee a job. Guarantees are lies or refund liabilities.
 - **Not for engineers only.** The moment we sound like a dev brand, we lose the larger half of the market.

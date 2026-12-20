@@ -24,6 +24,19 @@ Companion to [`website.md`](website.md) (structure, SEO) and [`brand.md`](brand.
 
 Unchanged by this: **no invented titles, no placeholder cards, no stock photography.** A slot is drawn from `--shard` and `--accent`, is labelled `unclaimed`, links nowhere, and is `aria-hidden`. It is not a build pretending to load.
 
+**Shipped 2026-12-21 (D-010).** `/courses`, `/contact` and `/ambassadors`, and an eighth panel on `/`. What is new in the system:
+
+| New | Where | The rule |
+|---|---|---|
+| **The slash as a switch**: `Tech\Non-tech`, two words at display size with the accent slash between them | `courses/track-switch.tsx` | Only for a choice between exactly two things. The waiting side is `muted` at 80%, which measures 3.5:1 |
+| **The slash as a path**: seven equal rows, each starting one step further right, with one straight line down their edge. It turns `--accent-2` where the second pack begins | `courses/path.tsx` | Only for a real sequence. The line is geometry from equal rows, not a measured drawing. It is steep on a phone, because seven rows of text are tall and the screen is narrow |
+| **The slash as a count**: `Scout\`, `Host\\`, `Captain\\\` | `/ambassadors` | Rank only |
+| **Form controls**: 48px, square, `--muted` border, label above | `forms/fields.tsx` | No placeholder as a label, no rounded inputs |
+| **Homepage panel "Courses"**, sixth of eight, on `.ground-flip` | `src/app/page.tsx` | The hinge angles now run 16, 13, 10, 7, 5, 3, 0, still falling all the way |
+| **Hero has one button**, "See the courses" | `landing-hero.tsx` | On a laptop the paragraph and button stand beside "that." so they are above the fold at 1366 by 657 |
+
+"What this is not" now opens with "Not a video library". The wireframes below show the page before this and are kept as a record.
+
 ---
 
 ## 0. THE CONFLICT, RESOLVED
