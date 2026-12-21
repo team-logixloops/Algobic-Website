@@ -103,12 +103,16 @@ export const viewport: Viewport = {
 };
 
 /**
- * Applies the stored theme before first paint so there is no flash, and marks
- * the document as scripted.
+ * Applies the stored theme before first paint so there is no flash, marks the
+ * document as scripted, and covers the home page with the preloader.
  *
  * The `js` class is the second job. Tabs hide every panel but one, and without
  * JavaScript nothing could switch them, so `html:not(.js)` shows them all. It is
  * set during parse, like the theme, so the correction is never itself a flash.
+ *
+ * `data-preload` is the third, for the same reason: a cover put up after the
+ * first paint is a page that appears, vanishes and appears again. Home page
+ * only. `preloader.tsx` takes it off again.
  *
  * A bare `<script>`, deliberately, and it must stay one.
  *
@@ -132,7 +136,7 @@ export const viewport: Viewport = {
  * guidance: structured data is not executable code, so a native tag is right
  * and `next/script` is the wrong tool for it.
  */
-const themeScript = `(function(){var d=document.documentElement;d.classList.add("js");try{var t=localStorage.getItem("algobic-theme");if(!t){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}if(t==="dark"){d.classList.add("dark")}d.style.colorScheme=t}catch(e){}})()`;
+const themeScript = `(function(){var d=document.documentElement;d.classList.add("js");try{var t=localStorage.getItem("algobic-theme");if(!t){t=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light"}if(t==="dark"){d.classList.add("dark")}d.style.colorScheme=t}catch(e){}if(location.pathname==="/"){d.setAttribute("data-preload","")}})()`;
 
 // Emitted as separate blocks rather than one @graph: every validator reads a
 // top-level @type, and some skip graph-wrapped nodes entirely.

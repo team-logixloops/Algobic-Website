@@ -135,6 +135,17 @@ ALSO: The home page appeared to load twice because the scroll library re-measure
 
 ---
 
+## D-013 | 2026-12-21 | Type 2
+
+DECISION: Motion comes back, and so does the preloader. This replaces the part of D-012 that removed them. The short text, small type and plain layout of D-012 stay. Every movement does one of two things from the logo: bars gather in from the left, or the slash drops into place. Phones get the preloader, the slash and nothing on scroll. On laptops the home page panels that swing over each other are back too, at the founder's request.
+WHY: The founder asked for pages that are clear and not cluttered. Removing all motion was our reading, not the request.
+BET: A page with one confident entrance is remembered, and does not cost a visitor who came for the price.
+KILL: More people leave the home page without a second click over four weeks than in the four weeks before, on phones.
+REVIEW: 2027-01-31.
+ALSO: The double load came from a scroll library moving pinned panels, not from the preloader. The motion is now CSS only, and the preloader's code is inside the page, so it starts on the first frame instead of waiting for the bundle.
+
+---
+
 ## PRE-REGISTERED READING RULES (written before data exists)
 
 | If we observe | Then |

@@ -193,7 +193,7 @@ export default async function BuildDetailPage({ params }: Props) {
                       <span className="group-open:hidden">Show the code</span>
                       <span className="hidden group-open:inline">Hide the code</span>
                     </summary>
-                    <pre className="mt-2 border border-line bg-surface p-4 text-micro leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere]">
+                    <pre className="open-in mt-2 border border-line bg-surface p-4 text-micro leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere]">
                       <code>{step.prompt}</code>
                     </pre>
                   </details>

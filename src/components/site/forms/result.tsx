@@ -19,7 +19,7 @@ export function Submit({
       <button
         type="submit"
         disabled={pending}
-        className="action-strong min-h-12 w-full cursor-pointer px-8 py-2.5 text-base font-semibold transition-colors disabled:cursor-progress disabled:opacity-60 sm:w-auto"
+        className="action-strong wipe min-h-12 w-full cursor-pointer px-8 py-2.5 text-base font-semibold active:translate-y-px disabled:cursor-progress disabled:opacity-60 sm:w-auto"
       >
         {pending ? "Sending" : children}
       </button>

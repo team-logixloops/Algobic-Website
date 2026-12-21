@@ -34,7 +34,7 @@ export function Clauses({ items }: { items: readonly ClauseItem[] }) {
               <path d="M6 0v12M0 6h12" stroke="currentColor" strokeWidth="1.75" />
             </svg>
           </summary>
-          <div className="max-w-[62ch] space-y-3 pb-5 leading-relaxed text-muted">
+          <div className="open-in max-w-[62ch] space-y-3 pb-5 leading-relaxed text-muted">
             {item.body}
           </div>
         </details>

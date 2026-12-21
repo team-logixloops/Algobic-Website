@@ -1,4 +1,5 @@
 import * as React from "react";
+import { SlashLine } from "@/components/ui/slash-line";
 
 export type HeadlineLine = {
   text: string;
@@ -9,9 +10,9 @@ export type HeadlineLine = {
 /**
  * The top of every page: what this is, one sentence, and at most one action.
  *
- * The heading is plain text with no entrance. It used to be split into letters
- * that a script hid and then raised, so every page drew its title, lost it and
- * drew it again.
+ * The words of the heading are there on the first frame and never hide. They
+ * used to be split into letters that a script hid and then raised, so every page
+ * drew its title, lost it and drew it again. Only the slash moves.
  */
 export function PageMasthead({
   lines,
@@ -38,12 +39,11 @@ export function PageMasthead({
       <h1 aria-label={label} className="max-w-[20ch] font-display text-display-xl text-balance">
         {lines.map((line, i) => (
           <span key={i} className="block">
-            {line.text}
             {line.accentSuffix ? (
-              <span aria-hidden="true" className="text-accent">
-                {line.accentSuffix}
-              </span>
-            ) : null}
+              <SlashLine text={line.text} slash={line.accentSuffix} />
+            ) : (
+              line.text
+            )}
           </span>
         ))}
         {subtitle ? (
@@ -55,12 +55,19 @@ export function PageMasthead({
           `webPageNode`: the one paragraph written to be quoted whole. */}
       <p
         data-answer-block
-        className="mt-[clamp(1rem,2vw,1.25rem)] max-w-[60ch] text-pretty text-[clamp(1.0625rem,1.4vw,1.1875rem)] leading-relaxed text-muted"
+        className="arrive mt-[clamp(1rem,2vw,1.25rem)] max-w-[60ch] text-pretty text-[clamp(1.0625rem,1.4vw,1.1875rem)] leading-relaxed text-muted"
       >
         {answer}
       </p>
 
-      {children ? <div className="mt-[clamp(1.25rem,2.5vw,1.75rem)]">{children}</div> : null}
+      {children ? (
+        <div
+          className="arrive mt-[clamp(1.25rem,2.5vw,1.75rem)]"
+          style={{ "--d": "90ms" } as React.CSSProperties}
+        >
+          {children}
+        </div>
+      ) : null}
     </section>
   );
 }

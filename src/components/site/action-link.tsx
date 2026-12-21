@@ -20,7 +20,7 @@ export function ActionLink({
     <Link
       href={href}
       aria-label={label}
-      className={`inline-flex min-h-12 items-center justify-center px-5 py-2.5 text-[0.9375rem] font-semibold text-foreground transition-colors ${
+      className={`wipe inline-flex min-h-12 items-center justify-center px-5 py-2.5 text-[0.9375rem] font-semibold text-foreground transition-colors active:translate-y-px ${
         strong ? "action-strong" : "border border-foreground/30 hover:border-foreground"
       } ${className}`}
     >

@@ -66,8 +66,12 @@ export default function AmbassadorsPage() {
 
         <PageSection id="rewards" title="What you get">
           <ul className="grid gap-x-10 gap-y-6 md:grid-cols-3">
-            {REWARDS.map((reward) => (
-              <li key={reward.head} className="border-t-[3px] border-accent pt-4">
+            {REWARDS.map((reward, i) => (
+              <li
+                key={reward.head}
+                className="gather border-t-[3px] border-accent pt-4"
+                style={{ "--i": i } as React.CSSProperties}
+              >
                 <h3 className="text-[1.125rem] font-semibold">{reward.head}</h3>
                 <p className="mt-1 text-muted">{reward.body}</p>
               </li>
@@ -80,7 +84,7 @@ export default function AmbassadorsPage() {
             {RANKS.map((rank) => (
               <li
                 key={rank.name}
-                className="grid gap-x-8 gap-y-1 border-b border-line py-4 sm:grid-cols-[13rem_minmax(0,1fr)] sm:items-baseline"
+                className="gather grid gap-x-8 gap-y-1 border-b border-line py-4 sm:grid-cols-[13rem_minmax(0,1fr)] sm:items-baseline"
               >
                 <h3 className="font-display text-display-l whitespace-nowrap">
                   {rank.name}

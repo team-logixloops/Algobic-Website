@@ -13,6 +13,8 @@ export type Tab = { id: string; label: string; panel: React.ReactNode };
  */
 export function Tabs({ label, tabs }: { label: string; tabs: readonly Tab[] }) {
   const [active, setActive] = React.useState(0);
+  /* A panel slides in when someone opens it, never when the page loads. */
+  const [touched, setTouched] = React.useState(false);
   const buttons = React.useRef<(HTMLButtonElement | null)[]>([]);
 
   React.useEffect(() => {
@@ -32,6 +34,7 @@ export function Tabs({ label, tabs }: { label: string; tabs: readonly Tab[] }) {
   }, [tabs]);
 
   function select(index: number) {
+    if (index !== active) setTouched(true);
     setActive(index);
     /* `replaceState`, not `location.hash`: no jump, no history entry. */
     window.history.replaceState(null, "", `#${tabs[index].id}`);
@@ -67,13 +70,15 @@ export function Tabs({ label, tabs }: { label: string; tabs: readonly Tab[] }) {
             aria-controls={tab.id}
             tabIndex={i === active ? 0 : -1}
             onClick={() => select(i)}
-            className={`-mb-px min-h-12 cursor-pointer border-b-[3px] py-2 text-left text-base font-semibold transition-colors sm:text-[1.125rem] ${
-              i === active
-                ? "border-accent text-foreground"
-                : "border-transparent text-muted hover:text-foreground"
+            className={`relative -mb-px min-h-12 cursor-pointer pt-2 pb-[0.6875rem] text-left text-base font-semibold transition-colors sm:text-[1.125rem] ${
+              i === active ? "text-foreground" : "text-muted hover:text-foreground"
             }`}
           >
             {tab.label}
+            <span
+              aria-hidden="true"
+              className="nav-rule absolute inset-x-0 bottom-0 block h-[3px] bg-accent"
+            />
           </button>
         ))}
       </div>
@@ -86,7 +91,7 @@ export function Tabs({ label, tabs }: { label: string; tabs: readonly Tab[] }) {
           aria-labelledby={`tab-${tab.id}`}
           data-tab-panel
           hidden={i !== active}
-          className="scroll-mt-40 pt-[clamp(1.25rem,3vw,2rem)]"
+          className={`scroll-mt-40 pt-[clamp(1.25rem,3vw,2rem)] ${touched ? "swap-in" : ""}`}
         >
           {tab.panel}
         </div>

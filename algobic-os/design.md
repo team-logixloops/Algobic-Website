@@ -5,6 +5,8 @@ Companion to [`website.md`](website.md) (structure, SEO) and [`brand.md`](brand.
 
 **Simplified 2026-12-21 (D-012). This overrides everything below where they disagree.** The founder found the site cluttered, too wordy, set too large, and the home page seemed to load twice. Gone from every public page: the intro screen, the eight pinned home panels, letter-by-letter headings, the shatter shader, the glass folders, the price descent, the build wall, the sliding strips, the slab hover, scroll reveals and the smooth-scroll library (now only on `/preview`). In their place: one measure (`frame`, 76rem), headings capped at 4rem, Inter for reading, plain tabs, one orange button per screen, and `Rows`, `Faq` and `Clauses` for lists. Working rules are in [`playbook/design.md`](playbook/design.md). The record below is kept as history.
 
+**Motion came back the same day (D-013).** The preloader, the assembling cat, the swinging home page panels (laptops only) and lists that gather on scroll are on the public pages again, all in CSS. The rules are under Motion in [`playbook/design.md`](playbook/design.md), and they replace section 6 below.
+
 **Built 2026-07-31:** tokens · type scale · slash grammar · `BrandMask` · `Seam` · header · footer · hero · build index + zero state · the gap · how it works · what this is not · CTA. Marquee not built: cut in section 9.
 
 **Shipped 2026-08-01 (D-009).** `/` now serves a landing page composed for the zero-build state: hero · the gap · why now · how it works · what this is not · resolution. The token system, type scale and slash grammar in this document were kept unchanged and carried it. Three things in this document were superseded by measurement or by review:

@@ -21,7 +21,7 @@ export function Rows({
       {items.map((item, i) => (
         <div
           key={i}
-          className="border-b border-line py-4 sm:grid sm:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] sm:gap-8 sm:py-5"
+          className="gather border-b border-line py-4 sm:grid sm:grid-cols-[minmax(0,17rem)_minmax(0,1fr)] sm:gap-8 sm:py-5"
         >
           <dt
             className={

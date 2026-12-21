@@ -18,13 +18,13 @@ One idea, used with nerve: the backslash. It divides, it points, it counts, it s
 
 The slash is the one bold thing. Everything around it stays quiet: plain Inter for reading, one orange button per screen, a closed list where there are many answers. (Our call, 2026-12-21, after the founder found the pages cluttered.)
 
-**Things that make a page look generated.** Avoid all of them: a grid of three cards with icons, a gradient behind a centred headline, a pill above the title, emoji as bullets, glowing borders, everything fading up on scroll, the same padding on every section, a testimonial carousel, "Trusted by" logos.
+**Things that make a page look generated.** Avoid all of them: a grid of three cards with icons, a gradient behind a centred headline, a pill above the title, emoji as bullets, glowing borders, every section fading up the same way, the same padding on every section, a testimonial carousel, "Trusted by" logos.
 
 ## Page shape
 
 - **Few words.** A page heading, one sentence under it, then the thing itself. If a section needs a paragraph to explain why it exists, cut the section.
 - **Small type.** Headings top out at 4rem on a laptop. Body text is 16 to 17px.
-- **Nothing plays on load.** No intro screen, no pinned panels, no letters that rise in, no fade-up on scroll. The page should look finished on the first frame and stay that way. A scroll library re-measuring pinned panels is what made the home page appear to load twice.
+- **Motion is welcome, clutter is not.** See [Motion](#motion) below.
 - **Many answers fold.** Questions, legal clauses and code samples sit closed, with the answer or the position visible.
 
 - One question per section, in the order the reader asks it. The order is in [marketing.md](marketing.md).
@@ -32,6 +32,33 @@ The slash is the one bold thing. Everything around it stays quiet: plain Inter f
 - Show the price early. Hiding it costs trust and wastes both sides' time.
 - Put the proof beside the claim, not in a separate section.
 - The ending is an ending: one line, one button, then the footer.
+
+## Motion
+
+The founder likes motion and loves the preloader. What they did not like was a page they could not read, and a home page that seemed to load twice. Taking all the motion out was the wrong fix and lasted a day. (2026-12-21, D-013.)
+
+One idea, from the logo: **loose bars gather in from the left, and the name ends in a slash.** So everything that moves on its own does one of those two things.
+
+| What | Where | Phone |
+|---|---|---|
+| Preloader: a sentence comes out of noise, the cover leaves on the slash | Home page, when it is opened or refreshed. Not when coming back from inside the site | 1.5 seconds instead of 2.2 |
+| The slash drops into the end of the heading | Every page | Yes |
+| The line under the heading and the buttons slide in | Every page | Only behind the preloader |
+| The cat puts itself together | Home page | No, the cat is not shown there |
+| Each screen stops at the header and the next one swings in over it, its edge drawing the slash | Home page, on windows at least 1024px wide and 576px tall | No, plain sections |
+| Lists gather as they come up the page, and one line runs through the numbered steps | Courses, builds, ambassadors, fact lists. On the home page only the line, because the swing already brings the list | No |
+| An opened tab or answer slides in | Anywhere that folds | Yes, it answers a tap |
+| Buttons and cards fill along the slash, rows draw a line | Under a pointer | No |
+
+Rules:
+
+- **Once.** Nothing may play twice in one load. Count `animationstart` per element before shipping.
+- **CSS only.** No scroll library, and nothing taken out of the document and put back. That is what replayed the whole home page four seconds in. Panels are held with `position: sticky`.
+- **A home page panel must fit one screen** at 1024 by 576, header included. Anything taller is covered by the next panel before it can be read.
+- **Headings never hide.** The words are there on the first frame. Only the slash moves.
+- **Prices never wait** on a page people open to see the price.
+- **Phones get very little.** No scroll motion below 48rem.
+- Someone who asks for less motion gets none, and no cover. A printed page and a page with no script are complete.
 
 ## Phones first
 

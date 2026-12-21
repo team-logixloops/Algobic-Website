@@ -51,7 +51,7 @@ export function Faq({ items }: { items: readonly Question[] }) {
               <path d="M6 0v12M0 6h12" stroke="currentColor" strokeWidth="1.75" />
             </svg>
           </summary>
-          <p className="max-w-[62ch] pb-5 leading-relaxed text-muted">{item.answer}</p>
+          <p className="open-in max-w-[62ch] pb-5 leading-relaxed text-muted">{item.answer}</p>
         </details>
       ))}
     </div>
